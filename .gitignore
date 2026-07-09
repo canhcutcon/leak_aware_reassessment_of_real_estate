@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+*.log
+*.csv
+*.xlsx
+catboost_info/
+logs/
+._*
+.Spotlight-V100
+.Trashes
