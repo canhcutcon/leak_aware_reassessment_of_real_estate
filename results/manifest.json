@@ -1,0 +1,946 @@
+{
+  "environment": {
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "seed": 42,
+    "platform": "macOS-15.5-arm64-arm-64bit"
+  },
+  "primary_model": "Random Forest",
+  "secondary_model": "LightGBM",
+  "data_flow": {
+    "N_file": 61984,
+    "valid_positive_price": 61946,
+    "after_price_filter": 61346,
+    "price_lo": 500.0,
+    "price_hi": 36000.0,
+    "dated": 53239,
+    "dated_pct": 85.9,
+    "implausible_dates": 2,
+    "observed_area_in_filtered": 45702,
+    "observed_area_pct": 74.5
+  },
+  "leakage_audit": {
+    "tau": 0.8,
+    "pre_registered_pairs": [
+      [
+        "floorArea",
+        "psf",
+        "*"
+      ]
+    ],
+    "algebraic_composition": [
+      {
+        "pair": "floorArea * psf",
+        "n_both_observed": 45615,
+        "corr_observed_only": 0.8606,
+        "corr_after_imputation": 0.6838,
+        "flagged": true
+      }
+    ],
+    "rows": [
+      {
+        "feature": "psf",
+        "marginal_r": -0.1704,
+        "mechanism": "reconstructs target via floorArea * psf (r=+0.86)",
+        "detected_by": "Step 2b (algebraic composition)",
+        "excluded": true
+      },
+      {
+        "feature": "proj_avg_incl",
+        "marginal_r": 0.6127,
+        "mechanism": "group statistic contains the row's own target",
+        "detected_by": "Step 3 (aggregation incl. current obs)",
+        "excluded": true
+      },
+      {
+        "feature": "mth_med_incl",
+        "marginal_r": 0.0975,
+        "mechanism": "group statistic contains the row's own target",
+        "detected_by": "Step 3 (aggregation incl. current obs)",
+        "excluded": true
+      },
+      {
+        "feature": "price_pct_in_mth",
+        "marginal_r": 0.8324,
+        "mechanism": "marginal correlation with target; name matches derived-feature keyword; group statistic contains the row's own target",
+        "detected_by": "Step 1 (corr); Step 2 (keyword); Step 3 (aggregation incl. current obs)",
+        "excluded": true
+      }
+    ]
+  },
+  "tab_dataset_statistics": {
+    "N_total": 61984,
+    "property_type_population": "all rows in canonical file",
+    "property_type_distribution": [
+      {
+        "property_type": "Condominium/Apartments",
+        "n": 41383,
+        "pct": 66.8
+      },
+      {
+        "property_type": "HDB",
+        "n": 17188,
+        "pct": 27.7
+      },
+      {
+        "property_type": "Landed",
+        "n": 2551,
+        "pct": 4.1
+      },
+      {
+        "property_type": "Other",
+        "n": 672,
+        "pct": 1.1
+      },
+      {
+        "property_type": "Executive Condominium",
+        "n": 130,
+        "pct": 0.2
+      },
+      {
+        "property_type": "Strata-Landed",
+        "n": 60,
+        "pct": 0.1
+      }
+    ],
+    "price_population": "after [0.5%,99.5%] price filter",
+    "price_N": 61346,
+    "price_mean": 4382.0,
+    "price_median": 3700.0,
+    "price_sd": 3124.0,
+    "price_min": 500.0,
+    "price_max": 36000.0,
+    "districts": 29,
+    "transaction_date_min": "2019-01-10",
+    "transaction_date_max": "2025-06-13"
+  },
+  "tab_cluster_validation": {
+    "population": "canonical price-filtered",
+    "N": 61346,
+    "k_silhouette_max": 2,
+    "selection_rule": "argmax silhouette; larger K reported as sensitivity analysis only",
+    "rows": [
+      {
+        "K": 2,
+        "silhouette": 0.622,
+        "davies_bouldin": 0.521,
+        "calinski_harabasz": 80068.0,
+        "wcss": 11555.0
+      },
+      {
+        "K": 3,
+        "silhouette": 0.595,
+        "davies_bouldin": 0.51,
+        "calinski_harabasz": 139333.0,
+        "wcss": 4806.0
+      },
+      {
+        "K": 4,
+        "silhouette": 0.541,
+        "davies_bouldin": 0.524,
+        "calinski_harabasz": 166794.0,
+        "wcss": 2909.0
+      },
+      {
+        "K": 5,
+        "silhouette": 0.538,
+        "davies_bouldin": 0.525,
+        "calinski_harabasz": 188825.0,
+        "wcss": 2001.0
+      },
+      {
+        "K": 6,
+        "silhouette": 0.537,
+        "davies_bouldin": 0.517,
+        "calinski_harabasz": 210488.0,
+        "wcss": 1467.0
+      },
+      {
+        "K": 7,
+        "silhouette": 0.523,
+        "davies_bouldin": 0.544,
+        "calinski_harabasz": 230115.0,
+        "wcss": 1133.0
+      }
+    ]
+  },
+  "tab_cluster_characteristics": {
+    "population": "canonical price-filtered",
+    "N": 61346,
+    "source": "K-means labels at silhouette-maximising K=2",
+    "K": 2,
+    "rows": [
+      {
+        "segment": "Segment 1",
+        "size": 10216,
+        "pct": 16.7,
+        "price_min": 500.0,
+        "price_max": 2288.0,
+        "mean_price": 1278.0,
+        "avg_floor_area": 529.6,
+        "n_area_observed": 10216,
+        "avg_bedrooms": 0.83,
+        "n_bed_observed": 10216
+      },
+      {
+        "segment": "Segment 2",
+        "size": 51130,
+        "pct": 83.3,
+        "price_min": 2300.0,
+        "price_max": 36000.0,
+        "mean_price": 5002.0,
+        "avg_floor_area": 928.2,
+        "n_area_observed": 51130,
+        "avg_bedrooms": 1.97,
+        "n_bed_observed": 51130
+      }
+    ],
+    "kmeans_price_boundaries": [
+      [
+        500.0,
+        2288.0
+      ],
+      [
+        2300.0,
+        36000.0
+      ]
+    ]
+  },
+  "tab_rule_based_bands": {
+    "population": "canonical price-filtered",
+    "N": 61346,
+    "source": "MANUAL price thresholds \u2014 descriptive only, NOT a clustering result",
+    "rows": [
+      {
+        "band": "< $3,000",
+        "size": 17724,
+        "pct": 28.9,
+        "mean_price": 1859.0,
+        "avg_floor_area": 546.1,
+        "n_area_observed": 17724,
+        "avg_bedrooms": 0.96,
+        "n_bed_observed": 17724
+      },
+      {
+        "band": "$3,000 \u2013 $6,000",
+        "size": 33049,
+        "pct": 53.9,
+        "mean_price": 4117.0,
+        "avg_floor_area": 807.6,
+        "n_area_observed": 33049,
+        "avg_bedrooms": 1.87,
+        "n_bed_observed": 33049
+      },
+      {
+        "band": "> $6,000",
+        "size": 10573,
+        "pct": 17.2,
+        "mean_price": 9438.0,
+        "avg_floor_area": 1560.7,
+        "n_area_observed": 10573,
+        "avg_bedrooms": 2.87,
+        "n_bed_observed": 10573
+      }
+    ],
+    "agreement_with_kmeans_k3": 0.7631
+  },
+  "populations": {
+    "canonical": 61346,
+    "full_dated": 52716,
+    "observed_area": 41312,
+    "unobserved_area": 11404
+  },
+  "feature_importance": [
+    {
+      "feature": "bed_x_postal",
+      "importance": 0.1304
+    },
+    {
+      "feature": "area_x_postal",
+      "importance": 0.1215
+    },
+    {
+      "feature": "area_x_proj",
+      "importance": 0.1139
+    },
+    {
+      "feature": "Project Name_te",
+      "importance": 0.0799
+    },
+    {
+      "feature": "Property Type_e",
+      "importance": 0.0736
+    },
+    {
+      "feature": "Postal Code_te",
+      "importance": 0.0701
+    },
+    {
+      "feature": "floorArea",
+      "importance": 0.0588
+    },
+    {
+      "feature": "area_sq",
+      "importance": 0.0585
+    },
+    {
+      "feature": "district_te",
+      "importance": 0.0448
+    },
+    {
+      "feature": "floor_num",
+      "importance": 0.0381
+    },
+    {
+      "feature": "area_per_bed",
+      "importance": 0.0369
+    },
+    {
+      "feature": "bedrooms",
+      "importance": 0.0298
+    },
+    {
+      "feature": "total_rooms",
+      "importance": 0.028
+    },
+    {
+      "feature": "days",
+      "importance": 0.0237
+    },
+    {
+      "feature": "rooms_to_area",
+      "importance": 0.016
+    },
+    {
+      "feature": "district_pop",
+      "importance": 0.0147
+    },
+    {
+      "feature": "bathrooms",
+      "importance": 0.0131
+    },
+    {
+      "feature": "region_e",
+      "importance": 0.0117
+    },
+    {
+      "feature": "intentType_e",
+      "importance": 0.0089
+    },
+    {
+      "feature": "tenure_e",
+      "importance": 0.0081
+    },
+    {
+      "feature": "mcos",
+      "importance": 0.0074
+    },
+    {
+      "feature": "msin",
+      "importance": 0.0072
+    },
+    {
+      "feature": "year",
+      "importance": 0.0048
+    }
+  ],
+  "tab_baseline_comparison": {
+    "population": "FULL_DATED (area imputed)",
+    "N": 52716,
+    "n_test": 10544,
+    "split": "temporal 80/20",
+    "rows": [
+      {
+        "model": "Mean Baseline",
+        "r2": -0.004,
+        "rmse_sgd": 3030.0,
+        "mae_sgd": 1746.0,
+        "mape": 54.44
+      },
+      {
+        "model": "Median Baseline",
+        "r2": -0.0,
+        "rmse_sgd": 2992.0,
+        "mae_sgd": 1729.0,
+        "mape": 56.2
+      },
+      {
+        "model": "Linear Regression",
+        "r2": 0.568,
+        "rmse_sgd": 1958.0,
+        "mae_sgd": 1043.0,
+        "mape": 30.27,
+        "ci_lo": 0.55,
+        "ci_hi": 0.584
+      }
+    ]
+  },
+  "tab_advanced_model_performance": {
+    "population": "FULL_DATED (area imputed)",
+    "N": 52716,
+    "n_test": 10544,
+    "split": "temporal 80/20",
+    "bootstrap_resamples": 300,
+    "rows": [
+      {
+        "model": "Random Forest",
+        "test_r2": 0.697,
+        "rmse_sgd": 1488.0,
+        "mae_sgd": 774.0,
+        "mape": 24.46,
+        "ci_lo": 0.684,
+        "ci_hi": 0.71
+      },
+      {
+        "model": "XGBoost",
+        "test_r2": 0.672,
+        "rmse_sgd": 1518.0,
+        "mae_sgd": 784.0,
+        "mape": 26.33,
+        "ci_lo": 0.657,
+        "ci_hi": 0.686
+      },
+      {
+        "model": "LightGBM",
+        "test_r2": 0.693,
+        "rmse_sgd": 1486.0,
+        "mae_sgd": 778.0,
+        "mape": 24.15,
+        "ci_lo": 0.681,
+        "ci_hi": 0.708
+      },
+      {
+        "model": "CatBoost",
+        "test_r2": 0.68,
+        "rmse_sgd": 1557.0,
+        "mae_sgd": 822.0,
+        "mape": 26.36,
+        "ci_lo": 0.665,
+        "ci_hi": 0.695
+      }
+    ]
+  },
+  "tab_initial_results": {
+    "population": "FULL_DATED (area imputed)",
+    "note": "all four price-derived features retained",
+    "leaky_features": [
+      "psf",
+      "proj_avg_incl",
+      "mth_med_incl",
+      "price_pct_in_mth"
+    ],
+    "rows": [
+      {
+        "model": "Random Forest",
+        "r2": 0.9846,
+        "rmse_sgd": 630.0,
+        "mae_sgd": 194.0,
+        "mape": 4.37
+      },
+      {
+        "model": "XGBoost",
+        "r2": 0.9916,
+        "rmse_sgd": 390.0,
+        "mae_sgd": 142.0,
+        "mape": 3.27
+      },
+      {
+        "model": "LightGBM",
+        "r2": 0.9903,
+        "rmse_sgd": 393.0,
+        "mae_sgd": 141.0,
+        "mape": 3.33
+      },
+      {
+        "model": "CatBoost",
+        "r2": 0.9908,
+        "rmse_sgd": 430.0,
+        "mae_sgd": 146.0,
+        "mape": 3.24
+      }
+    ]
+  },
+  "tab_cv_stability": {
+    "model": "Random Forest",
+    "folds": [
+      {
+        "fold": 1,
+        "r2": 0.659,
+        "train_start": "2019-01-10",
+        "train_end": "2022-08-09",
+        "test_start": "2022-08-09",
+        "test_end": "2023-04-01",
+        "n_train": 8786,
+        "n_test": 8786
+      },
+      {
+        "fold": 2,
+        "r2": 0.7033,
+        "train_start": "2019-01-10",
+        "train_end": "2023-04-01",
+        "test_start": "2023-04-01",
+        "test_end": "2023-10-20",
+        "n_train": 17572,
+        "n_test": 8786
+      },
+      {
+        "fold": 3,
+        "r2": 0.7004,
+        "train_start": "2019-01-10",
+        "train_end": "2023-10-20",
+        "test_start": "2023-10-20",
+        "test_end": "2024-05-11",
+        "n_train": 26358,
+        "n_test": 8786
+      },
+      {
+        "fold": 4,
+        "r2": 0.7251,
+        "train_start": "2019-01-10",
+        "train_end": "2024-05-11",
+        "test_start": "2024-05-11",
+        "test_end": "2024-11-01",
+        "n_train": 35144,
+        "n_test": 8786
+      },
+      {
+        "fold": 5,
+        "r2": 0.6911,
+        "train_start": "2019-01-10",
+        "train_end": "2024-11-01",
+        "test_start": "2024-11-01",
+        "test_end": "2025-06-13",
+        "n_train": 43930,
+        "n_test": 8786
+      }
+    ],
+    "mean": 0.6958,
+    "sd_ddof1": 0.024,
+    "sd_ddof0": 0.0215
+  },
+  "tab_cluster_performance": {
+    "population": "FULL_DATED (area imputed)",
+    "assignment": "K-means on deployment-time covariates",
+    "cluster_features": [
+      "floorArea",
+      "bedrooms",
+      "bathrooms",
+      "floor_num",
+      "Property Type_e",
+      "region_e"
+    ],
+    "capacity": "identical to global model",
+    "rows": [
+      {
+        "model": "Random Forest",
+        "low_r2": 0.339,
+        "med_r2": 0.737,
+        "high_r2": 0.801,
+        "global_r2": 0.697,
+        "hybrid_r2": 0.696,
+        "delta": -0.0017,
+        "delta_ci_lo": -0.004,
+        "delta_ci_hi": 0.0008
+      },
+      {
+        "model": "XGBoost",
+        "low_r2": 0.326,
+        "med_r2": 0.742,
+        "high_r2": 0.802,
+        "global_r2": 0.672,
+        "hybrid_r2": 0.693,
+        "delta": 0.0205,
+        "delta_ci_lo": 0.0154,
+        "delta_ci_hi": 0.0254
+      },
+      {
+        "model": "LightGBM",
+        "low_r2": 0.328,
+        "med_r2": 0.734,
+        "high_r2": 0.805,
+        "global_r2": 0.693,
+        "hybrid_r2": 0.692,
+        "delta": -0.0012,
+        "delta_ci_lo": -0.0054,
+        "delta_ci_hi": 0.0027
+      },
+      {
+        "model": "CatBoost",
+        "low_r2": 0.362,
+        "med_r2": 0.719,
+        "high_r2": 0.775,
+        "global_r2": 0.68,
+        "hybrid_r2": 0.695,
+        "delta": 0.0148,
+        "delta_ci_lo": 0.0115,
+        "delta_ci_hi": 0.0181
+      }
+    ]
+  },
+  "tab_clustering_comparison": {
+    "population": "FULL_DATED (area imputed)",
+    "model": "Random Forest",
+    "equivalence_margin": 0.01,
+    "rows": [
+      {
+        "strategy": "No Clustering (Global)",
+        "r2": 0.697,
+        "delta": null,
+        "delta_ci_lo": null,
+        "delta_ci_hi": null
+      },
+      {
+        "strategy": "2 Clusters",
+        "r2": 0.698,
+        "delta": 0.0011,
+        "delta_ci_lo": -0.0007,
+        "delta_ci_hi": 0.003
+      },
+      {
+        "strategy": "3 Clusters",
+        "r2": 0.696,
+        "delta": -0.0017,
+        "delta_ci_lo": -0.0041,
+        "delta_ci_hi": 0.0006
+      },
+      {
+        "strategy": "4 Clusters",
+        "r2": 0.69,
+        "delta": -0.0069,
+        "delta_ci_lo": -0.0096,
+        "delta_ci_hi": -0.0041
+      },
+      {
+        "strategy": "5 Clusters",
+        "r2": 0.692,
+        "delta": -0.0055,
+        "delta_ci_lo": -0.0078,
+        "delta_ci_hi": -0.0032
+      }
+    ]
+  },
+  "routing_ablation": {
+    "global_r2": 0.6973,
+    "rows": [
+      {
+        "rule": "deployable (both routed by cross-fitted prediction)",
+        "r2": 0.6913,
+        "delta": -0.006,
+        "delta_ci_lo": -0.0087,
+        "delta_ci_hi": -0.0034
+      },
+      {
+        "rule": "oracle diagnostic (train routed by observed y) \u2014 NOT deployable",
+        "r2": 0.5451,
+        "delta": -0.1522,
+        "delta_ci_lo": -0.1702,
+        "delta_ci_hi": -0.1347
+      }
+    ]
+  },
+  "tab_tau_sensitivity": {
+    "population": "FULL_DATED (area imputed)",
+    "note": "diagnostic table: leaky candidates are deliberately admitted to show what the correlation screen alone fails to remove",
+    "rows": [
+      {
+        "tau": 0.7,
+        "corr_only": {
+          "removed": 1,
+          "survivors": [
+            "psf",
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7431
+        },
+        "corr_plus_step2b": {
+          "removed": 2,
+          "survivors": [
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7259
+        }
+      },
+      {
+        "tau": 0.75,
+        "corr_only": {
+          "removed": 1,
+          "survivors": [
+            "psf",
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7431
+        },
+        "corr_plus_step2b": {
+          "removed": 2,
+          "survivors": [
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7259
+        }
+      },
+      {
+        "tau": 0.8,
+        "corr_only": {
+          "removed": 1,
+          "survivors": [
+            "psf",
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7431
+        },
+        "corr_plus_step2b": {
+          "removed": 2,
+          "survivors": [
+            "proj_avg_incl",
+            "mth_med_incl"
+          ],
+          "r2": 0.7259
+        }
+      },
+      {
+        "tau": 0.85,
+        "corr_only": {
+          "removed": 0,
+          "survivors": [
+            "psf",
+            "proj_avg_incl",
+            "mth_med_incl",
+            "price_pct_in_mth"
+          ],
+          "r2": 0.9846
+        },
+        "corr_plus_step2b": {
+          "removed": 1,
+          "survivors": [
+            "proj_avg_incl",
+            "mth_med_incl",
+            "price_pct_in_mth"
+          ],
+          "r2": 0.9836
+        }
+      },
+      {
+        "tau": 0.9,
+        "corr_only": {
+          "removed": 0,
+          "survivors": [
+            "psf",
+            "proj_avg_incl",
+            "mth_med_incl",
+            "price_pct_in_mth"
+          ],
+          "r2": 0.9846
+        },
+        "corr_plus_step2b": {
+          "removed": 1,
+          "survivors": [
+            "proj_avg_incl",
+            "mth_med_incl",
+            "price_pct_in_mth"
+          ],
+          "r2": 0.9836
+        }
+      }
+    ]
+  },
+  "tab_statistical_comparison": {
+    "paired_bootstrap_resamples": 2000,
+    "equivalence_margin": 0.01,
+    "rows": [
+      {
+        "comparison": "3-Cluster hybrid vs No Clustering",
+        "delta_r2": -0.0017,
+        "delta_ci_lo": -0.004,
+        "delta_ci_hi": 0.0008,
+        "wilcoxon_p": 0.003504039896860373
+      },
+      {
+        "comparison": "Random Forest vs XGBoost",
+        "delta_r2": 0.0252,
+        "delta_ci_lo": 0.0187,
+        "delta_ci_hi": 0.0316,
+        "wilcoxon_p": 4.266733460668032e-06
+      },
+      {
+        "comparison": "Random Forest vs LightGBM",
+        "delta_r2": 0.0039,
+        "delta_ci_lo": -0.0007,
+        "delta_ci_hi": 0.0085,
+        "wilcoxon_p": 9.506270927230082e-12
+      },
+      {
+        "comparison": "Random Forest vs CatBoost",
+        "delta_r2": 0.0174,
+        "delta_ci_lo": 0.0118,
+        "delta_ci_hi": 0.0228,
+        "wilcoxon_p": 1.675523770133753e-51
+      },
+      {
+        "comparison": "Random Forest vs Linear Regression",
+        "delta_r2": 0.129,
+        "delta_ci_lo": 0.1129,
+        "delta_ci_hi": 0.1446,
+        "wilcoxon_p": 0.0
+      }
+    ]
+  },
+  "mlp_baseline": {
+    "architecture": "128-64, ReLU, alpha=1e-3, max_iter=200, early_stopping=True (single fixed configuration, no hyper-parameter search)",
+    "r2": 0.6211
+  },
+  "headline_model_comparison": {
+    "population": "OBSERVED_AREA",
+    "a": "Random Forest",
+    "b": "LightGBM",
+    "r2_a": 0.8363,
+    "r2_b": 0.8378,
+    "delta_r2": -0.0015,
+    "delta_ci_lo": -0.0058,
+    "delta_ci_hi": 0.0028,
+    "indistinguishable": true
+  },
+  "observed_area_median_rent": 4000.0,
+  "observed_area_mae_pct_of_median": 15.3,
+  "tab_honest": {
+    "population": "dated \u2229 observed floor area (= listing-matched subset)",
+    "N": 41312,
+    "n_test": 8263,
+    "model": "Random Forest",
+    "rows": [
+      {
+        "protocol": "Strict temporal hold-out (80/20)",
+        "r2": 0.836,
+        "mae_sgd": 610.0,
+        "sd": null,
+        "ci_lo": 0.825,
+        "ci_hi": 0.846
+      },
+      {
+        "protocol": "Random 5-fold CV",
+        "r2": 0.847,
+        "mae_sgd": null,
+        "sd": 0.004,
+        "ci_lo": null,
+        "ci_hi": null
+      },
+      {
+        "protocol": "Rolling-origin CV (expanding window)",
+        "r2": 0.8193,
+        "mae_sgd": null,
+        "sd": 0.022,
+        "ci_lo": null,
+        "ci_hi": null
+      }
+    ],
+    "rolling_origin_folds": [
+      {
+        "fold": 1,
+        "r2": 0.7816,
+        "train_start": "2019-01-10",
+        "train_end": "2022-08-08",
+        "test_start": "2022-08-08",
+        "test_end": "2023-04-10",
+        "n_train": 6885,
+        "n_test": 6885
+      },
+      {
+        "fold": 2,
+        "r2": 0.8211,
+        "train_start": "2019-01-10",
+        "train_end": "2023-04-10",
+        "test_start": "2023-04-10",
+        "test_end": "2023-10-28",
+        "n_train": 13770,
+        "n_test": 6886
+      },
+      {
+        "fold": 3,
+        "r2": 0.8245,
+        "train_start": "2019-01-10",
+        "train_end": "2023-10-28",
+        "test_start": "2023-10-28",
+        "test_end": "2024-05-17",
+        "n_train": 20656,
+        "n_test": 6885
+      },
+      {
+        "fold": 4,
+        "r2": 0.8366,
+        "train_start": "2019-01-10",
+        "train_end": "2024-05-17",
+        "test_start": "2024-05-17",
+        "test_end": "2024-11-02",
+        "n_train": 27541,
+        "n_test": 6885
+      },
+      {
+        "fold": 5,
+        "r2": 0.8326,
+        "train_start": "2019-01-10",
+        "train_end": "2024-11-02",
+        "test_start": "2024-11-02",
+        "test_end": "2025-06-13",
+        "n_train": 34426,
+        "n_test": 6886
+      }
+    ]
+  },
+  "tab_enrichment_results": {
+    "coverage": {
+      "N": 61984,
+      "matched": 45985,
+      "matched_pct": 74.2,
+      "unmatched": 15999,
+      "listings": 36027,
+      "distinct_projects": 2960,
+      "listing_has_postal": false
+    },
+    "selection_bias": {
+      "matched_n": 45702,
+      "matched_mean": 4616.0,
+      "matched_median": 4000.0,
+      "unmatched_n": 15644,
+      "unmatched_mean": 3696.0,
+      "unmatched_median": 3000.0
+    },
+    "rows": [
+      {
+        "subset": "Full dated population (area imputed)",
+        "N": 52716,
+        "n_test": 10544,
+        "r2": 0.697,
+        "mae_sgd": 774.0,
+        "ci_lo": 0.684,
+        "ci_hi": 0.71
+      },
+      {
+        "subset": "Observed-area / listing-matched subset",
+        "N": 41312,
+        "n_test": 8263,
+        "r2": 0.836,
+        "mae_sgd": 610.0,
+        "ci_lo": 0.824,
+        "ci_hi": 0.848
+      },
+      {
+        "subset": "Unobserved-area / unmatched subset",
+        "N": 11404,
+        "n_test": 2281,
+        "r2": 0.237,
+        "mae_sgd": 1351.0,
+        "ci_lo": 0.187,
+        "ci_hi": 0.28
+      }
+    ]
+  }
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "feature": "floorArea",
+    "source": "listing (join)",
+    "depends_on": [
+      "floorArea"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "bedrooms",
+    "source": "listing (join)",
+    "depends_on": [
+      "bedrooms"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "bathrooms",
+    "source": "listing (join)",
+    "depends_on": [
+      "bathrooms"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "total_rooms",
+    "source": "derived from join",
+    "depends_on": [
+      "bedrooms",
+      "bathrooms"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "area_per_bed",
+    "source": "derived from join",
+    "depends_on": [
+      "floorArea",
+      "bedrooms"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "rooms_to_area",
+    "source": "derived from join",
+    "depends_on": [
+      "bedrooms",
+      "bathrooms",
+      "floorArea"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "area_sq",
+    "source": "derived from join",
+    "depends_on": [
+      "floorArea"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "floor_num",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "year",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "msin",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "mcos",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "days",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "Property Type_e",
+    "source": "CEA record",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "region_e",
+    "source": "listing (join)",
+    "depends_on": [
+      "region"
+    ],
+    "downstream_of_join": true,
+    "blast": false
+  },
+  {
+    "feature": "tenure_e",
+    "source": "listing (join)",
+    "depends_on": [
+      "tenure"
+    ],
+    "downstream_of_join": true,
+    "blast": false
+  },
+  {
+    "feature": "intentType_e",
+    "source": "listing (join)",
+    "depends_on": [
+      "intentType"
+    ],
+    "downstream_of_join": true,
+    "blast": false
+  },
+  {
+    "feature": "district_te",
+    "source": "target encoding on joined key",
+    "depends_on": [
+      "district"
+    ],
+    "downstream_of_join": true,
+    "blast": false
+  },
+  {
+    "feature": "Postal Code_te",
+    "source": "target encoding (train, past-only)",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "Project Name_te",
+    "source": "target encoding (train, past-only)",
+    "depends_on": [],
+    "downstream_of_join": false,
+    "blast": false
+  },
+  {
+    "feature": "area_x_postal",
+    "source": "interaction (join x TE)",
+    "depends_on": [
+      "floorArea"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "area_x_proj",
+    "source": "interaction (join x TE)",
+    "depends_on": [
+      "floorArea"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "bed_x_postal",
+    "source": "interaction (join x TE)",
+    "depends_on": [
+      "bedrooms"
+    ],
+    "downstream_of_join": true,
+    "blast": true
+  },
+  {
+    "feature": "district_pop",
+    "source": "frequency of joined key (train-only)",
+    "depends_on": [
+      "district"
+    ],
+    "downstream_of_join": true,
+    "blast": false
+  }
+]

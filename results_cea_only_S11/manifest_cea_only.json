@@ -1,0 +1,688 @@
+{
+  "environment": {
+    "python": "3.10.21",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "seed": 42,
+    "platform": "macOS-26.5.2-arm64-arm-64bit"
+  },
+  "s11_config": {
+    "price_filter": "train",
+    "infold": true
+  },
+  "data_flow": {
+    "N_file": 61984,
+    "valid_positive_price": 61946,
+    "after_price_filter": 61383,
+    "price_lo": 470.0,
+    "price_hi": 42000.0,
+    "dated": 53239,
+    "dated_pct": 85.9,
+    "implausible_dates": 2,
+    "listing_matched_in_filtered": 45721
+  },
+  "feature_importance": {
+    "CEA-only": [
+      {
+        "feature": "Project Name_te",
+        "importance": 0.2848
+      },
+      {
+        "feature": "Postal Code_te",
+        "importance": 0.1941
+      },
+      {
+        "feature": "district_te",
+        "importance": 0.1237
+      },
+      {
+        "feature": "Property Type_e",
+        "importance": 0.0895
+      },
+      {
+        "feature": "floor_x_proj",
+        "importance": 0.0615
+      },
+      {
+        "feature": "days",
+        "importance": 0.0599
+      },
+      {
+        "feature": "floor_x_postal",
+        "importance": 0.0567
+      },
+      {
+        "feature": "district_pop",
+        "importance": 0.0507
+      },
+      {
+        "feature": "floor_num",
+        "importance": 0.034
+      },
+      {
+        "feature": "msin",
+        "importance": 0.0176
+      },
+      {
+        "feature": "mcos",
+        "importance": 0.0174
+      },
+      {
+        "feature": "year",
+        "importance": 0.0098
+      }
+    ],
+    "enriched": [
+      {
+        "feature": "bed_x_postal",
+        "importance": 0.1581
+      },
+      {
+        "feature": "area_x_proj",
+        "importance": 0.1472
+      },
+      {
+        "feature": "area_x_postal",
+        "importance": 0.1029
+      },
+      {
+        "feature": "area_sq",
+        "importance": 0.0894
+      },
+      {
+        "feature": "floorArea",
+        "importance": 0.0733
+      },
+      {
+        "feature": "Project Name_te",
+        "importance": 0.0692
+      },
+      {
+        "feature": "bedrooms",
+        "importance": 0.0524
+      },
+      {
+        "feature": "district_te",
+        "importance": 0.0419
+      },
+      {
+        "feature": "total_rooms",
+        "importance": 0.0398
+      },
+      {
+        "feature": "Postal Code_te",
+        "importance": 0.0366
+      },
+      {
+        "feature": "Property Type_e",
+        "importance": 0.0269
+      },
+      {
+        "feature": "rooms_to_area",
+        "importance": 0.022
+      },
+      {
+        "feature": "area_per_bed",
+        "importance": 0.0213
+      },
+      {
+        "feature": "bathrooms",
+        "importance": 0.0172
+      },
+      {
+        "feature": "district_pop",
+        "importance": 0.0169
+      }
+    ]
+  },
+  "feature_sets": {
+    "cea_only": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "Property Type_e",
+      "district_te",
+      "Postal Code_te",
+      "Project Name_te",
+      "district_pop",
+      "floor_x_postal",
+      "floor_x_proj"
+    ],
+    "enriched": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "Property Type_e",
+      "district_te",
+      "Postal Code_te",
+      "Project Name_te",
+      "district_pop",
+      "floor_x_postal",
+      "floor_x_proj",
+      "floorArea",
+      "bedrooms",
+      "bathrooms",
+      "total_rooms",
+      "area_per_bed",
+      "rooms_to_area",
+      "area_sq",
+      "region_e",
+      "tenure_e",
+      "intentType_e",
+      "area_x_postal",
+      "area_x_proj",
+      "bed_x_postal"
+    ]
+  },
+  "results": {
+    "FULL_DATED": {
+      "N": 52750,
+      "n_train": 42200,
+      "n_test": 10550,
+      "split": "temporal 80/20",
+      "boundary_date": "2024-09-25",
+      "cea_only": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.4946,
+            "test_r2_price": 0.4899,
+            "rmse_sgd": 2131.0,
+            "mae_sgd": 1231.0,
+            "mape": 37.2,
+            "smearing_factor": 1.1035,
+            "smearing_bias_pct": 10.35,
+            "mae_sgd_smeared": 1218.0,
+            "r2_price_smeared": 0.5193,
+            "ci_lo": 0.48,
+            "ci_hi": 0.509,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.4798,
+            "test_r2_price": 0.5025,
+            "rmse_sgd": 2104.0,
+            "mae_sgd": 1226.0,
+            "mape": 38.18,
+            "smearing_factor": 1.1075,
+            "smearing_bias_pct": 10.75,
+            "mae_sgd_smeared": 1235.0,
+            "r2_price_smeared": 0.5259,
+            "ci_lo": 0.464,
+            "ci_hi": 0.495,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.4811,
+            "test_r2_price": 0.4926,
+            "rmse_sgd": 2125.0,
+            "mae_sgd": 1215.0,
+            "mape": 38.53,
+            "smearing_factor": 1.0683,
+            "smearing_bias_pct": 6.83,
+            "mae_sgd_smeared": 1203.0,
+            "r2_price_smeared": 0.5171,
+            "ci_lo": 0.466,
+            "ci_hi": 0.495,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.4998,
+            "test_r2_price": 0.5086,
+            "rmse_sgd": 2091.0,
+            "mae_sgd": 1193.0,
+            "mape": 38.07,
+            "smearing_factor": 1.0716,
+            "smearing_bias_pct": 7.16,
+            "mae_sgd_smeared": 1191.0,
+            "r2_price_smeared": 0.5294,
+            "ci_lo": 0.485,
+            "ci_hi": 0.513,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0042,
+            "r2_price": -0.0842,
+            "rmse_sgd": 3106.0,
+            "mae_sgd": 1759.0,
+            "mape": 54.52
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0,
+            "r2_price": -0.0588,
+            "rmse_sgd": 3069.0,
+            "mae_sgd": 1742.0,
+            "mape": 56.27
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.4126,
+            "r2_price": 0.308,
+            "rmse_sgd": 2481.0,
+            "mae_sgd": 1387.0,
+            "mape": 39.35,
+            "ci_lo": 0.396,
+            "ci_hi": 0.427
+          }
+        ],
+        "n_features": 12
+      },
+      "enriched": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.7053,
+            "test_r2_price": 0.7484,
+            "rmse_sgd": 1496.0,
+            "mae_sgd": 764.0,
+            "mape": 24.27,
+            "smearing_factor": 1.033,
+            "smearing_bias_pct": 3.3,
+            "mae_sgd_smeared": 763.0,
+            "r2_price_smeared": 0.7551,
+            "ci_lo": 0.693,
+            "ci_hi": 0.717,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.6929,
+            "test_r2_price": 0.7404,
+            "rmse_sgd": 1520.0,
+            "mae_sgd": 786.0,
+            "mape": 25.38,
+            "smearing_factor": 1.0384,
+            "smearing_bias_pct": 3.84,
+            "mae_sgd_smeared": 779.0,
+            "r2_price_smeared": 0.7502,
+            "ci_lo": 0.68,
+            "ci_hi": 0.706,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.703,
+            "test_r2_price": 0.7452,
+            "rmse_sgd": 1506.0,
+            "mae_sgd": 777.0,
+            "mape": 24.21,
+            "smearing_factor": 1.0243,
+            "smearing_bias_pct": 2.43,
+            "mae_sgd_smeared": 769.0,
+            "r2_price_smeared": 0.7521,
+            "ci_lo": 0.69,
+            "ci_hi": 0.715,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.6851,
+            "test_r2_price": 0.7063,
+            "rmse_sgd": 1617.0,
+            "mae_sgd": 830.0,
+            "mape": 26.24,
+            "smearing_factor": 1.0315,
+            "smearing_bias_pct": 3.15,
+            "mae_sgd_smeared": 821.0,
+            "r2_price_smeared": 0.7165,
+            "ci_lo": 0.673,
+            "ci_hi": 0.697,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0042,
+            "r2_price": -0.0842,
+            "rmse_sgd": 3106.0,
+            "mae_sgd": 1759.0,
+            "mape": 54.52
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0,
+            "r2_price": -0.0588,
+            "rmse_sgd": 3069.0,
+            "mae_sgd": 1742.0,
+            "mape": 56.27
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.5798,
+            "r2_price": 0.5445,
+            "rmse_sgd": 2013.0,
+            "mae_sgd": 1040.0,
+            "mape": 30.1,
+            "ci_lo": 0.563,
+            "ci_hi": 0.596
+          }
+        ],
+        "n_features": 25
+      },
+      "attribution_enriched_minus_cea": [
+        {
+          "model": "Random Forest",
+          "delta_r2": 0.211,
+          "ci_lo": 0.1988,
+          "ci_hi": 0.2234
+        },
+        {
+          "model": "XGBoost",
+          "delta_r2": 0.213,
+          "ci_lo": 0.1999,
+          "ci_hi": 0.2269
+        },
+        {
+          "model": "LightGBM",
+          "delta_r2": 0.2219,
+          "ci_lo": 0.2095,
+          "ci_hi": 0.2348
+        },
+        {
+          "model": "CatBoost",
+          "delta_r2": 0.1853,
+          "ci_lo": 0.1726,
+          "ci_hi": 0.1979
+        }
+      ]
+    },
+    "LISTING_MATCHED": {
+      "N": 41330,
+      "n_train": 33064,
+      "n_test": 8266,
+      "split": "temporal 80/20",
+      "boundary_date": "2024-09-25",
+      "cea_only": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.4937,
+            "test_r2_price": 0.4661,
+            "rmse_sgd": 2151.0,
+            "mae_sgd": 1214.0,
+            "mape": 30.78,
+            "smearing_factor": 1.0922,
+            "smearing_bias_pct": 9.22,
+            "mae_sgd_smeared": 1207.0,
+            "r2_price_smeared": 0.4993,
+            "ci_lo": 0.474,
+            "ci_hi": 0.511,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.4746,
+            "test_r2_price": 0.462,
+            "rmse_sgd": 2159.0,
+            "mae_sgd": 1225.0,
+            "mape": 31.69,
+            "smearing_factor": 1.1229,
+            "smearing_bias_pct": 12.29,
+            "mae_sgd_smeared": 1248.0,
+            "r2_price_smeared": 0.4917,
+            "ci_lo": 0.455,
+            "ci_hi": 0.493,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.4953,
+            "test_r2_price": 0.4807,
+            "rmse_sgd": 2121.0,
+            "mae_sgd": 1201.0,
+            "mape": 31.47,
+            "smearing_factor": 1.105,
+            "smearing_bias_pct": 10.5,
+            "mae_sgd_smeared": 1218.0,
+            "r2_price_smeared": 0.5082,
+            "ci_lo": 0.479,
+            "ci_hi": 0.512,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.5144,
+            "test_r2_price": 0.5127,
+            "rmse_sgd": 2055.0,
+            "mae_sgd": 1161.0,
+            "mape": 31.36,
+            "smearing_factor": 1.0759,
+            "smearing_bias_pct": 7.59,
+            "mae_sgd_smeared": 1181.0,
+            "r2_price_smeared": 0.527,
+            "ci_lo": 0.497,
+            "ci_hi": 0.532,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0034,
+            "r2_price": -0.0685,
+            "rmse_sgd": 3043.0,
+            "mae_sgd": 1739.0,
+            "mape": 45.6
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0009,
+            "r2_price": -0.0584,
+            "rmse_sgd": 3028.0,
+            "mae_sgd": 1736.0,
+            "mape": 46.2
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.4513,
+            "r2_price": 0.3932,
+            "rmse_sgd": 2293.0,
+            "mae_sgd": 1280.0,
+            "mape": 31.3,
+            "ci_lo": 0.426,
+            "ci_hi": 0.473
+          }
+        ],
+        "n_features": 12
+      },
+      "enriched": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.8344,
+            "test_r2_price": 0.7867,
+            "rmse_sgd": 1360.0,
+            "mae_sgd": 624.0,
+            "mape": 14.62,
+            "smearing_factor": 1.0111,
+            "smearing_bias_pct": 1.11,
+            "mae_sgd_smeared": 622.0,
+            "r2_price_smeared": 0.7896,
+            "ci_lo": 0.823,
+            "ci_hi": 0.845,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.8307,
+            "test_r2_price": 0.7902,
+            "rmse_sgd": 1348.0,
+            "mae_sgd": 639.0,
+            "mape": 14.81,
+            "smearing_factor": 1.038,
+            "smearing_bias_pct": 3.8,
+            "mae_sgd_smeared": 633.0,
+            "r2_price_smeared": 0.7988,
+            "ci_lo": 0.819,
+            "ci_hi": 0.842,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.8326,
+            "test_r2_price": 0.7891,
+            "rmse_sgd": 1352.0,
+            "mae_sgd": 628.0,
+            "mape": 14.58,
+            "smearing_factor": 1.0837,
+            "smearing_bias_pct": 8.37,
+            "mae_sgd_smeared": 670.0,
+            "r2_price_smeared": 0.7977,
+            "ci_lo": 0.82,
+            "ci_hi": 0.844,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.8132,
+            "test_r2_price": 0.7587,
+            "rmse_sgd": 1446.0,
+            "mae_sgd": 686.0,
+            "mape": 15.94,
+            "smearing_factor": 1.0181,
+            "smearing_bias_pct": 1.81,
+            "mae_sgd_smeared": 684.0,
+            "r2_price_smeared": 0.7643,
+            "ci_lo": 0.801,
+            "ci_hi": 0.825,
+            "ci_B": 2000,
+            "ci_kind": "conditional-on-fit"
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0034,
+            "r2_price": -0.0685,
+            "rmse_sgd": 3043.0,
+            "mae_sgd": 1739.0,
+            "mape": 45.6
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0009,
+            "r2_price": -0.0584,
+            "rmse_sgd": 3028.0,
+            "mae_sgd": 1736.0,
+            "mape": 46.2
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.719,
+            "r2_price": 0.6816,
+            "rmse_sgd": 1661.0,
+            "mae_sgd": 835.0,
+            "mape": 19.42,
+            "ci_lo": 0.675,
+            "ci_hi": 0.748
+          }
+        ],
+        "n_features": 25
+      },
+      "attribution_enriched_minus_cea": [
+        {
+          "model": "Random Forest",
+          "delta_r2": 0.3408,
+          "ci_lo": 0.3236,
+          "ci_hi": 0.3579
+        },
+        {
+          "model": "XGBoost",
+          "delta_r2": 0.3566,
+          "ci_lo": 0.3374,
+          "ci_hi": 0.3756
+        },
+        {
+          "model": "LightGBM",
+          "delta_r2": 0.3375,
+          "ci_lo": 0.3192,
+          "ci_hi": 0.3554
+        },
+        {
+          "model": "CatBoost",
+          "delta_r2": 0.2992,
+          "ci_lo": 0.2822,
+          "ci_hi": 0.3163
+        }
+      ]
+    },
+    "cv_cea_only_full_dated": {
+      "rows": [
+        {
+          "fold": 1,
+          "r2": 0.4734,
+          "test_from": "2022-08-09",
+          "test_to": "2023-03-31",
+          "n_test": 8792
+        },
+        {
+          "fold": 2,
+          "r2": 0.5182,
+          "test_from": "2023-03-31",
+          "test_to": "2023-10-20",
+          "n_test": 8792
+        },
+        {
+          "fold": 3,
+          "r2": 0.5161,
+          "test_from": "2023-10-20",
+          "test_to": "2024-05-11",
+          "n_test": 8791
+        },
+        {
+          "fold": 4,
+          "r2": 0.5269,
+          "test_from": "2024-05-11",
+          "test_to": "2024-11-01",
+          "n_test": 8792
+        },
+        {
+          "fold": 5,
+          "r2": 0.4931,
+          "test_from": "2024-11-01",
+          "test_to": "2025-06-13",
+          "n_test": 8792
+        }
+      ],
+      "mean": 0.5055,
+      "sd": 0.0219
+    }
+  },
+  "provenance": {
+    "script": "cea_only_pipeline.py",
+    "method_source": "sncs_pipeline.py (imported: TE, sanitizer, model zoo, bootstrap, split)",
+    "data": "../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv",
+    "note": "CEA-only feature set contains no listing-derived column. The 'enriched' configuration is a reference run on the identical population and split, differing only in feature set, so the delta isolates the contribution of target-selected listing attributes."
+  }
+}

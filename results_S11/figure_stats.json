@@ -1,0 +1,12 @@
+{
+  "skew_raw": 3.283,
+  "skew_log": -0.419,
+  "prediction_figure": {
+    "r2": 0.8351,
+    "mae_sgd": 619.0,
+    "resid_mean": 0.0083,
+    "resid_sd": 0.2237,
+    "resid_skew": -0.4,
+    "n_test": 8266
+  }
+}

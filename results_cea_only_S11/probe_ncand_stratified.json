@@ -1,0 +1,41 @@
+{
+  "config": {
+    "price_filter": "train",
+    "infold": true,
+    "B": 5000
+  },
+  "N": 41330,
+  "n_test": 8266,
+  "statistic_T": 0.375,
+  "delta_r2_ncand_eq1": -0.0135,
+  "delta_r2_ncand_ge2": 0.3614,
+  "spearman_ncand_vs_bedtypes": 0.404,
+  "n_strata": 25,
+  "permutation": {
+    "unstratified": {
+      "B": 5000,
+      "p_two_sided": 0.0002,
+      "null_mean": -0.0033,
+      "null_sd": 0.0553,
+      "null_ci": [
+        -0.1166,
+        0.102
+      ]
+    },
+    "stratified": {
+      "B": 5000,
+      "p_two_sided": 0.002,
+      "null_mean": 0.1944,
+      "null_sd": 0.0551,
+      "null_ci": [
+        0.0854,
+        0.3028
+      ]
+    }
+  },
+  "negative_control": {
+    "cea_r2_eq1": 0.3355,
+    "cea_r2_ge2": 0.4915
+  },
+  "verdict": "G2 PASS -> detector len §5.7 Results (van KHONG headline)"
+}

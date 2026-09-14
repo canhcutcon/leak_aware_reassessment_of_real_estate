@@ -1,0 +1,129 @@
+{
+  "generated": "results/make_feature_table.py",
+  "listing_rows_raw": 36027,
+  "listing_projects_raw": 2960,
+  "candidate_pool_distribution": {
+    "median": 16.0,
+    "mean": 13.1,
+    "p90": 19.0,
+    "max": 22,
+    "pct_projects_gt5": 0.795,
+    "pct_listing_rows_in_projects_gt5": 0.9192
+  },
+  "listing_rows": 34824,
+  "listing_projects": 2927,
+  "replays": 34097,
+  "criterion": "informative(field) iff project-clustered bootstrap CI_lo of [hit_rate(price-referencing argmin) - hit_rate(target-free donor)] > 0",
+  "bootstrap_B": 2000,
+  "seed": 42,
+  "n_features": 23,
+  "n_blast": 10,
+  "n_downstream": 15,
+  "imported_fields": {
+    "floorArea": {
+      "hit_argmin": 0.1885,
+      "hit_targetfree": 0.0597,
+      "gap": 0.1288,
+      "ci_lo": 0.1217,
+      "ci_hi": 0.1366,
+      "varies_in_group": 0.9977,
+      "n_used": 34097,
+      "informative": true
+    },
+    "psf": {
+      "hit_argmin": 0.1268,
+      "hit_targetfree": 0.0255,
+      "gap": 0.1013,
+      "ci_lo": 0.0955,
+      "ci_hi": 0.1073,
+      "varies_in_group": 0.9992,
+      "n_used": 34097,
+      "informative": true
+    },
+    "bedrooms": {
+      "hit_argmin": 0.6775,
+      "hit_targetfree": 0.342,
+      "gap": 0.3355,
+      "ci_lo": 0.3236,
+      "ci_hi": 0.347,
+      "varies_in_group": 0.9844,
+      "n_used": 34097,
+      "informative": true
+    },
+    "bathrooms": {
+      "hit_argmin": 0.5906,
+      "hit_targetfree": 0.3941,
+      "gap": 0.1965,
+      "ci_lo": 0.1852,
+      "ci_hi": 0.2073,
+      "varies_in_group": 0.983,
+      "n_used": 34097,
+      "informative": true
+    },
+    "district": {
+      "hit_argmin": 0.7408,
+      "hit_targetfree": 0.7466,
+      "gap": -0.0058,
+      "ci_lo": -0.0122,
+      "ci_hi": 0.0007,
+      "varies_in_group": 0.6596,
+      "n_used": 34097,
+      "informative": false
+    },
+    "region": {
+      "hit_argmin": 0.7556,
+      "hit_targetfree": 0.7647,
+      "gap": -0.0091,
+      "ci_lo": -0.0153,
+      "ci_hi": -0.0026,
+      "varies_in_group": 0.6623,
+      "n_used": 34097,
+      "informative": false
+    },
+    "intentType": {
+      "hit_argmin": 1.0,
+      "hit_targetfree": 1.0,
+      "gap": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "varies_in_group": 0.0,
+      "n_used": 34097,
+      "informative": false
+    },
+    "tenure": {
+      "hit_argmin": 0.7809,
+      "hit_targetfree": 0.7987,
+      "gap": -0.0178,
+      "ci_lo": -0.024,
+      "ci_hi": -0.0111,
+      "varies_in_group": 0.6592,
+      "n_used": 34097,
+      "informative": false
+    }
+  },
+  "post_join_missingness": {
+    "rows": 61984,
+    "floorArea_na": 15999,
+    "district": {
+      "nunique": 29,
+      "na": 16062,
+      "na_excess_over_unmatched": 63
+    },
+    "region": {
+      "nunique": 9,
+      "na": 17260,
+      "na_excess_over_unmatched": 1261
+    },
+    "intentType": {
+      "nunique": 1,
+      "na": 15999,
+      "na_excess_over_unmatched": 0
+    },
+    "tenure": {
+      "nunique": 7,
+      "na": 16992,
+      "na_excess_over_unmatched": 993
+    },
+    "na_in_all_four_categoricals": 15999
+  }
+}

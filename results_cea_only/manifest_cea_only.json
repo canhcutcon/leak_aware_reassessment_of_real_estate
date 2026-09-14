@@ -1,0 +1,560 @@
+{
+  "environment": {
+    "python": "3.10.18",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "seed": 42,
+    "platform": "macOS-15.5-arm64-arm-64bit"
+  },
+  "data_flow": {
+    "N_file": 61984,
+    "valid_positive_price": 61946,
+    "after_price_filter": 61346,
+    "price_lo": 500.0,
+    "price_hi": 36000.0,
+    "dated": 53239,
+    "dated_pct": 85.9,
+    "implausible_dates": 2,
+    "listing_matched_in_filtered": 45702
+  },
+  "feature_importance": {
+    "CEA-only": [
+      {
+        "feature": "Project Name_te",
+        "importance": 0.2838
+      },
+      {
+        "feature": "Postal Code_te",
+        "importance": 0.1953
+      },
+      {
+        "feature": "district_te",
+        "importance": 0.1212
+      },
+      {
+        "feature": "Property Type_e",
+        "importance": 0.0916
+      },
+      {
+        "feature": "floor_x_postal",
+        "importance": 0.0608
+      },
+      {
+        "feature": "days",
+        "importance": 0.0597
+      },
+      {
+        "feature": "floor_x_proj",
+        "importance": 0.0582
+      },
+      {
+        "feature": "district_pop",
+        "importance": 0.051
+      },
+      {
+        "feature": "floor_num",
+        "importance": 0.0334
+      },
+      {
+        "feature": "msin",
+        "importance": 0.0176
+      },
+      {
+        "feature": "mcos",
+        "importance": 0.0174
+      },
+      {
+        "feature": "year",
+        "importance": 0.01
+      }
+    ],
+    "enriched": [
+      {
+        "feature": "bed_x_postal",
+        "importance": 0.1603
+      },
+      {
+        "feature": "area_x_proj",
+        "importance": 0.1503
+      },
+      {
+        "feature": "area_x_postal",
+        "importance": 0.1021
+      },
+      {
+        "feature": "area_sq",
+        "importance": 0.0868
+      },
+      {
+        "feature": "floorArea",
+        "importance": 0.0734
+      },
+      {
+        "feature": "Project Name_te",
+        "importance": 0.0703
+      },
+      {
+        "feature": "bedrooms",
+        "importance": 0.0537
+      },
+      {
+        "feature": "district_te",
+        "importance": 0.0408
+      },
+      {
+        "feature": "total_rooms",
+        "importance": 0.039
+      },
+      {
+        "feature": "Postal Code_te",
+        "importance": 0.0344
+      },
+      {
+        "feature": "Property Type_e",
+        "importance": 0.0259
+      },
+      {
+        "feature": "area_per_bed",
+        "importance": 0.0221
+      },
+      {
+        "feature": "rooms_to_area",
+        "importance": 0.0208
+      },
+      {
+        "feature": "district_pop",
+        "importance": 0.0172
+      },
+      {
+        "feature": "bathrooms",
+        "importance": 0.0171
+      }
+    ]
+  },
+  "feature_sets": {
+    "cea_only": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "Property Type_e",
+      "district_te",
+      "Postal Code_te",
+      "Project Name_te",
+      "district_pop",
+      "floor_x_postal",
+      "floor_x_proj"
+    ],
+    "enriched": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "Property Type_e",
+      "district_te",
+      "Postal Code_te",
+      "Project Name_te",
+      "district_pop",
+      "floor_x_postal",
+      "floor_x_proj",
+      "floorArea",
+      "bedrooms",
+      "bathrooms",
+      "total_rooms",
+      "area_per_bed",
+      "rooms_to_area",
+      "area_sq",
+      "region_e",
+      "tenure_e",
+      "intentType_e",
+      "area_x_postal",
+      "area_x_proj",
+      "bed_x_postal"
+    ]
+  },
+  "results": {
+    "FULL_DATED": {
+      "N": 52716,
+      "n_train": 42172,
+      "n_test": 10544,
+      "split": "temporal 80/20",
+      "boundary_date": "2024-09-25",
+      "cea_only": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.495,
+            "rmse_sgd": 2057.0,
+            "mae_sgd": 1227.0,
+            "mape": 36.96,
+            "ci_lo": 0.48,
+            "ci_hi": 0.509
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.4678,
+            "rmse_sgd": 2080.0,
+            "mae_sgd": 1230.0,
+            "mape": 38.61,
+            "ci_lo": 0.45,
+            "ci_hi": 0.484
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.4951,
+            "rmse_sgd": 2039.0,
+            "mae_sgd": 1209.0,
+            "mape": 36.94,
+            "ci_lo": 0.479,
+            "ci_hi": 0.507
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.5028,
+            "rmse_sgd": 1997.0,
+            "mae_sgd": 1179.0,
+            "mape": 37.92,
+            "ci_lo": 0.489,
+            "ci_hi": 0.517
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0042,
+            "rmse_sgd": 3030.0,
+            "mae_sgd": 1746.0,
+            "mape": 54.44
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0,
+            "rmse_sgd": 2992.0,
+            "mae_sgd": 1729.0,
+            "mape": 56.2
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.415,
+            "rmse_sgd": 2386.0,
+            "mae_sgd": 1373.0,
+            "mape": 39.26,
+            "ci_lo": 0.398,
+            "ci_hi": 0.429
+          }
+        ],
+        "n_features": 12
+      },
+      "enriched": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.7074,
+            "rmse_sgd": 1392.0,
+            "mae_sgd": 751.0,
+            "mape": 24.17,
+            "ci_lo": 0.696,
+            "ci_hi": 0.719
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.6933,
+            "rmse_sgd": 1422.0,
+            "mae_sgd": 770.0,
+            "mape": 25.25,
+            "ci_lo": 0.681,
+            "ci_hi": 0.707
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.7029,
+            "rmse_sgd": 1424.0,
+            "mae_sgd": 769.0,
+            "mape": 24.08,
+            "ci_lo": 0.69,
+            "ci_hi": 0.714
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.6882,
+            "rmse_sgd": 1503.0,
+            "mae_sgd": 818.0,
+            "mape": 26.02,
+            "ci_lo": 0.676,
+            "ci_hi": 0.699
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0042,
+            "rmse_sgd": 3030.0,
+            "mae_sgd": 1746.0,
+            "mape": 54.44
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0,
+            "rmse_sgd": 2992.0,
+            "mae_sgd": 1729.0,
+            "mape": 56.2
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.5825,
+            "rmse_sgd": 1906.0,
+            "mae_sgd": 1026.0,
+            "mape": 30.0,
+            "ci_lo": 0.566,
+            "ci_hi": 0.596
+          }
+        ],
+        "n_features": 25
+      },
+      "attribution_enriched_minus_cea": [
+        {
+          "model": "Random Forest",
+          "delta_r2": 0.2127,
+          "ci_lo": 0.2002,
+          "ci_hi": 0.2263
+        },
+        {
+          "model": "XGBoost",
+          "delta_r2": 0.2255,
+          "ci_lo": 0.2127,
+          "ci_hi": 0.2381
+        },
+        {
+          "model": "LightGBM",
+          "delta_r2": 0.2079,
+          "ci_lo": 0.1963,
+          "ci_hi": 0.2201
+        },
+        {
+          "model": "CatBoost",
+          "delta_r2": 0.1855,
+          "ci_lo": 0.173,
+          "ci_hi": 0.198
+        }
+      ]
+    },
+    "LISTING_MATCHED": {
+      "N": 41312,
+      "n_train": 33049,
+      "n_test": 8263,
+      "split": "temporal 80/20",
+      "boundary_date": "2024-09-25",
+      "cea_only": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.4971,
+            "rmse_sgd": 2077.0,
+            "mae_sgd": 1206.0,
+            "mape": 30.83,
+            "ci_lo": 0.478,
+            "ci_hi": 0.515
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.474,
+            "rmse_sgd": 2112.0,
+            "mae_sgd": 1216.0,
+            "mape": 31.6,
+            "ci_lo": 0.456,
+            "ci_hi": 0.494
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.4951,
+            "rmse_sgd": 2066.0,
+            "mae_sgd": 1189.0,
+            "mape": 31.54,
+            "ci_lo": 0.479,
+            "ci_hi": 0.512
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.5151,
+            "rmse_sgd": 1993.0,
+            "mae_sgd": 1155.0,
+            "mape": 31.32,
+            "ci_lo": 0.5,
+            "ci_hi": 0.532
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0033,
+            "rmse_sgd": 2990.0,
+            "mae_sgd": 1731.0,
+            "mape": 45.59
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0009,
+            "rmse_sgd": 2975.0,
+            "mae_sgd": 1727.0,
+            "mape": 46.19
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.4516,
+            "rmse_sgd": 2231.0,
+            "mae_sgd": 1273.0,
+            "mape": 31.3,
+            "ci_lo": 0.424,
+            "ci_hi": 0.476
+          }
+        ],
+        "n_features": 12
+      },
+      "enriched": {
+        "models": [
+          {
+            "model": "Random Forest",
+            "test_r2": 0.8382,
+            "rmse_sgd": 1262.0,
+            "mae_sgd": 615.0,
+            "mape": 14.47,
+            "ci_lo": 0.826,
+            "ci_hi": 0.848
+          },
+          {
+            "model": "XGBoost",
+            "test_r2": 0.8327,
+            "rmse_sgd": 1266.0,
+            "mae_sgd": 633.0,
+            "mape": 14.71,
+            "ci_lo": 0.819,
+            "ci_hi": 0.843
+          },
+          {
+            "model": "LightGBM",
+            "test_r2": 0.8357,
+            "rmse_sgd": 1257.0,
+            "mae_sgd": 618.0,
+            "mape": 14.49,
+            "ci_lo": 0.824,
+            "ci_hi": 0.846
+          },
+          {
+            "model": "CatBoost",
+            "test_r2": 0.8167,
+            "rmse_sgd": 1353.0,
+            "mae_sgd": 674.0,
+            "mape": 15.86,
+            "ci_lo": 0.803,
+            "ci_hi": 0.828
+          }
+        ],
+        "baselines": [
+          {
+            "model": "Mean Baseline",
+            "r2": -0.0033,
+            "rmse_sgd": 2990.0,
+            "mae_sgd": 1731.0,
+            "mape": 45.59
+          },
+          {
+            "model": "Median Baseline",
+            "r2": -0.0009,
+            "rmse_sgd": 2975.0,
+            "mae_sgd": 1727.0,
+            "mape": 46.19
+          },
+          {
+            "model": "Linear Regression",
+            "r2": 0.7195,
+            "rmse_sgd": 1586.0,
+            "mae_sgd": 828.0,
+            "mape": 19.42,
+            "ci_lo": 0.67,
+            "ci_hi": 0.749
+          }
+        ],
+        "n_features": 25
+      },
+      "attribution_enriched_minus_cea": [
+        {
+          "model": "Random Forest",
+          "delta_r2": 0.3411,
+          "ci_lo": 0.3234,
+          "ci_hi": 0.3594
+        },
+        {
+          "model": "XGBoost",
+          "delta_r2": 0.3586,
+          "ci_lo": 0.3405,
+          "ci_hi": 0.377
+        },
+        {
+          "model": "LightGBM",
+          "delta_r2": 0.3409,
+          "ci_lo": 0.3228,
+          "ci_hi": 0.3583
+        },
+        {
+          "model": "CatBoost",
+          "delta_r2": 0.3018,
+          "ci_lo": 0.2837,
+          "ci_hi": 0.3196
+        }
+      ]
+    },
+    "cv_cea_only_full_dated": {
+      "rows": [
+        {
+          "fold": 1,
+          "r2": 0.4696,
+          "test_from": "2022-08-09",
+          "test_to": "2023-04-01",
+          "n_test": 8786
+        },
+        {
+          "fold": 2,
+          "r2": 0.5192,
+          "test_from": "2023-04-01",
+          "test_to": "2023-10-20",
+          "n_test": 8786
+        },
+        {
+          "fold": 3,
+          "r2": 0.5146,
+          "test_from": "2023-10-20",
+          "test_to": "2024-05-11",
+          "n_test": 8786
+        },
+        {
+          "fold": 4,
+          "r2": 0.5265,
+          "test_from": "2024-05-11",
+          "test_to": "2024-11-01",
+          "n_test": 8786
+        },
+        {
+          "fold": 5,
+          "r2": 0.4926,
+          "test_from": "2024-11-01",
+          "test_to": "2025-06-13",
+          "n_test": 8786
+        }
+      ],
+      "mean": 0.5045,
+      "sd": 0.0232
+    }
+  },
+  "provenance": {
+    "script": "cea_only_pipeline.py",
+    "method_source": "sncs_pipeline.py (imported: TE, sanitizer, model zoo, bootstrap, split)",
+    "data": "../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv",
+    "note": "CEA-only feature set contains no listing-derived column. The 'enriched' configuration is a reference run on the identical population and split, differing only in feature set, so the delta isolates the contribution of target-selected listing attributes."
+  }
+}

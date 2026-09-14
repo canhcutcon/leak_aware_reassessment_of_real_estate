@@ -1,0 +1,175 @@
+{
+  "reps": 10,
+  "models": [
+    "LightGBM",
+    "XGBoost"
+  ],
+  "distinct_days": 1489,
+  "txn_per_day_median": 38.0,
+  "txn_per_day_mean": 35.4,
+  "txn_per_day_max": 103,
+  "environment": {
+    "python": "3.10.18",
+    "sklearn": "1.7.2"
+  },
+  "summary": {
+    "global::LightGBM": {
+      "mean": 0.6951,
+      "sd": 0.0025,
+      "min": 0.691,
+      "max": 0.6977,
+      "range": 0.0067
+    },
+    "global::XGBoost": {
+      "mean": 0.6785,
+      "sd": 0.0077,
+      "min": 0.664,
+      "max": 0.6897,
+      "range": 0.0257
+    },
+    "delta_k2::LightGBM": {
+      "mean": 0.0049,
+      "sd": 0.0028,
+      "min": 0.0,
+      "max": 0.01,
+      "range": 0.01
+    },
+    "delta_k2::XGBoost": {
+      "mean": 0.0066,
+      "sd": 0.008,
+      "min": -0.0049,
+      "max": 0.0195,
+      "range": 0.0244
+    },
+    "delta_k3::LightGBM": {
+      "mean": -0.005,
+      "sd": 0.0033,
+      "min": -0.0104,
+      "max": -0.0004,
+      "range": 0.01
+    },
+    "delta_k3::XGBoost": {
+      "mean": 0.0056,
+      "sd": 0.0115,
+      "min": -0.0103,
+      "max": 0.0249,
+      "range": 0.0351
+    },
+    "observed_area_temporal_r2": {
+      "mean": 0.8373,
+      "sd": 0.0016,
+      "min": 0.8342,
+      "max": 0.8395,
+      "range": 0.0052
+    },
+    "observed_area_mae_sgd": {
+      "mean": 606.6134,
+      "sd": 5.1932,
+      "min": 598.4598,
+      "max": 616.857,
+      "range": 18.3972
+    }
+  },
+  "raw": [
+    {
+      "global::LightGBM": 0.6977407998365357,
+      "global::XGBoost": 0.6778625394906554,
+      "delta_k2::LightGBM": 0.005824937959312049,
+      "delta_k2::XGBoost": 0.004489204934998714,
+      "delta_k3::LightGBM": -0.007677346831976628,
+      "delta_k3::XGBoost": 0.01251898308924737,
+      "observed_area_temporal_r2": 0.8379764984944122,
+      "observed_area_mae_sgd": 607.6767388137968
+    },
+    {
+      "global::LightGBM": 0.6976910007864244,
+      "global::XGBoost": 0.6888178512629488,
+      "delta_k2::LightGBM": 0.0037502279921829418,
+      "delta_k2::XGBoost": -0.0027784300743567414,
+      "delta_k3::LightGBM": -0.0038617663496119947,
+      "delta_k3::XGBoost": -0.010252074065760564,
+      "observed_area_temporal_r2": 0.835377868605015,
+      "observed_area_mae_sgd": 612.8066622564372
+    },
+    {
+      "global::LightGBM": 0.6916067455919043,
+      "global::XGBoost": 0.677186163078286,
+      "delta_k2::LightGBM": 0.004076283034043837,
+      "delta_k2::XGBoost": 0.002589543260010929,
+      "delta_k3::LightGBM": -0.009055870073307548,
+      "delta_k3::XGBoost": 0.00862033791626926,
+      "observed_area_temporal_r2": 0.8394578836076186,
+      "observed_area_mae_sgd": 598.4598370067171
+    },
+    {
+      "global::LightGBM": 0.6939286003290228,
+      "global::XGBoost": 0.6741848997919264,
+      "delta_k2::LightGBM": 0.0100297436925747,
+      "delta_k2::XGBoost": 0.007594928492820174,
+      "delta_k3::LightGBM": -0.005143483775443158,
+      "delta_k3::XGBoost": -0.0051501656055830125,
+      "observed_area_temporal_r2": 0.8385724052525957,
+      "observed_area_mae_sgd": 602.7752272607789
+    },
+    {
+      "global::LightGBM": 0.6973106807019182,
+      "global::XGBoost": 0.679499563388204,
+      "delta_k2::LightGBM": 0.0040987151996687565,
+      "delta_k2::XGBoost": 0.0020374267947164126,
+      "delta_k3::LightGBM": -0.0104487753777035,
+      "delta_k3::XGBoost": 0.004539617694084508,
+      "observed_area_temporal_r2": 0.8363012476063643,
+      "observed_area_mae_sgd": 605.6441973906634
+    },
+    {
+      "global::LightGBM": 0.6967206185054846,
+      "global::XGBoost": 0.6823338209430589,
+      "delta_k2::LightGBM": 0.005539857480629573,
+      "delta_k2::XGBoost": 0.01101224075134688,
+      "delta_k3::LightGBM": -0.003790233263089915,
+      "delta_k3::XGBoost": 0.005796483684198717,
+      "observed_area_temporal_r2": 0.8388428894512886,
+      "observed_area_mae_sgd": 603.0772214058306
+    },
+    {
+      "global::LightGBM": 0.6951040741033063,
+      "global::XGBoost": 0.6713439379747057,
+      "delta_k2::LightGBM": 0.0025763481344519557,
+      "delta_k2::XGBoost": 0.01767144527729625,
+      "delta_k3::LightGBM": -0.0005645570008754319,
+      "delta_k3::XGBoost": 0.020523719271956065,
+      "observed_area_temporal_r2": 0.8372340558064043,
+      "observed_area_mae_sgd": 607.0225270606045
+    },
+    {
+      "global::LightGBM": 0.6938502502969588,
+      "global::XGBoost": 0.6639538393555822,
+      "delta_k2::LightGBM": 5.075082606831316e-06,
+      "delta_k2::XGBoost": 0.019531742825467546,
+      "delta_k3::LightGBM": -0.0004347614337858463,
+      "delta_k3::XGBoost": 0.02486320106242912,
+      "observed_area_temporal_r2": 0.8342169349492086,
+      "observed_area_mae_sgd": 616.8570443703843
+    },
+    {
+      "global::LightGBM": 0.6909951469370677,
+      "global::XGBoost": 0.6797686511079696,
+      "delta_k2::LightGBM": 0.007965491500131039,
+      "delta_k2::XGBoost": 0.008761539680860575,
+      "delta_k3::LightGBM": -0.003952251634273707,
+      "delta_k3::XGBoost": 0.0008799092743031478,
+      "observed_area_temporal_r2": 0.8375747508795592,
+      "observed_area_mae_sgd": 604.7932213772722
+    },
+    {
+      "global::LightGBM": 0.6960372555952965,
+      "global::XGBoost": 0.6896768778676119,
+      "delta_k2::LightGBM": 0.004921861838437791,
+      "delta_k2::XGBoost": -0.004895460034610055,
+      "delta_k3::LightGBM": -0.005278058101031435,
+      "delta_k3::XGBoost": -0.006324070636265278,
+      "observed_area_temporal_r2": 0.8371280060566703,
+      "observed_area_mae_sgd": 607.0211243414938
+    }
+  ]
+}

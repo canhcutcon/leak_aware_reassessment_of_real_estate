@@ -1,0 +1,256 @@
+{
+  "u2_tost": {
+    "delta_k2::Random Forest": {
+      "mean": -0.00343,
+      "sd": 0.00211,
+      "n": 100,
+      "ci90": [
+        -0.00378,
+        -0.00308
+      ],
+      "margin": 0.01,
+      "p_tost": 0.0,
+      "equivalent": true
+    },
+    "delta_k2::LightGBM": {
+      "mean": -0.00186,
+      "sd": 0.00885,
+      "n": 100,
+      "ci90": [
+        -0.00333,
+        -0.00039
+      ],
+      "margin": 0.01,
+      "p_tost": 0.0,
+      "equivalent": true
+    },
+    "delta_k2::XGBoost": {
+      "mean": -0.0215,
+      "sd": 0.00842,
+      "n": 100,
+      "ci90": [
+        -0.0229,
+        -0.0201
+      ],
+      "margin": 0.01,
+      "p_tost": 1.0,
+      "equivalent": false
+    },
+    "delta_k3::Random Forest": {
+      "mean": -0.00336,
+      "sd": 0.00221,
+      "n": 100,
+      "ci90": [
+        -0.00372,
+        -0.00299
+      ],
+      "margin": 0.01,
+      "p_tost": 0.0,
+      "equivalent": true
+    },
+    "delta_k3::LightGBM": {
+      "mean": -0.00229,
+      "sd": 0.00889,
+      "n": 100,
+      "ci90": [
+        -0.00376,
+        -0.00081
+      ],
+      "margin": 0.01,
+      "p_tost": 0.0,
+      "equivalent": true
+    },
+    "delta_k3::XGBoost": {
+      "mean": -0.02215,
+      "sd": 0.00849,
+      "n": 100,
+      "ci90": [
+        -0.02356,
+        -0.02074
+      ],
+      "margin": 0.01,
+      "p_tost": 1.0,
+      "equivalent": false
+    }
+  },
+  "u7": {
+    "FULL_DATED": {
+      "N": 52750,
+      "n_test": 10550,
+      "r2_log": 0.4946,
+      "r2_price": 0.4899,
+      "mae_sgd": 1231.0,
+      "ppe10": 23.1,
+      "ppe20": 44.5,
+      "ppe10_smeared": 23.8,
+      "ppe20_smeared": 45.1,
+      "hedonic_raw_r2": -0.007,
+      "hedonic_fe_r2": 0.3583,
+      "hedonic_fe_n_dummies": 31,
+      "by_property_type": [
+        {
+          "ptype": "Condominium/Apartments",
+          "n": 7374,
+          "mae": 1210.4,
+          "mape": 27.7,
+          "median_rent": 4150.0
+        },
+        {
+          "ptype": "HDB",
+          "n": 2797,
+          "mae": 1068.4,
+          "mape": 59.8,
+          "median_rent": 2900.0
+        },
+        {
+          "ptype": "Landed",
+          "n": 304,
+          "mae": 3187.1,
+          "mape": 61.1,
+          "median_rent": 7700.0
+        },
+        {
+          "ptype": "Executive Condominium",
+          "n": 47,
+          "mae": 1023.2,
+          "mape": 32.4,
+          "median_rent": 4100.0
+        },
+        {
+          "ptype": "Strata-Landed",
+          "n": 28,
+          "mae": 1899.9,
+          "mape": 21.4,
+          "median_rent": 8000.0
+        }
+      ],
+      "by_price_quintile": [
+        {
+          "y": "Q1",
+          "n": 2139,
+          "mape": 94.7,
+          "mae": 1099.3
+        },
+        {
+          "y": "Q2",
+          "n": 2199,
+          "mape": 21.9,
+          "mae": 682.3
+        },
+        {
+          "y": "Q3",
+          "n": 2082,
+          "mape": 21.9,
+          "mae": 820.4
+        },
+        {
+          "y": "Q4",
+          "n": 2106,
+          "mape": 18.9,
+          "mae": 898.8
+        },
+        {
+          "y": "Q5",
+          "n": 2024,
+          "mape": 27.9,
+          "mae": 2733.0
+        }
+      ],
+      "district_best_worst": {
+        "best": "11",
+        "best_mape": 25.1,
+        "worst": "25",
+        "worst_mape": 58.3
+      }
+    },
+    "LISTING_MATCHED": {
+      "N": 41330,
+      "n_test": 8266,
+      "r2_log": 0.4937,
+      "r2_price": 0.4661,
+      "mae_sgd": 1214.0,
+      "ppe10": 27.5,
+      "ppe20": 51.7,
+      "ppe10_smeared": 27.1,
+      "ppe20_smeared": 50.2,
+      "hedonic_raw_r2": 0.5415,
+      "hedonic_fe_r2": 0.6969,
+      "hedonic_fe_n_dummies": 31,
+      "by_property_type": [
+        {
+          "ptype": "Condominium/Apartments",
+          "n": 6960,
+          "mae": 1185.4,
+          "mape": 26.4,
+          "median_rent": 4200.0
+        },
+        {
+          "ptype": "HDB",
+          "n": 1064,
+          "mae": 1086.0,
+          "mape": 54.1,
+          "median_rent": 2900.0
+        },
+        {
+          "ptype": "Landed",
+          "n": 176,
+          "mae": 3094.0,
+          "mape": 61.2,
+          "median_rent": 7500.0
+        },
+        {
+          "ptype": "Executive Condominium",
+          "n": 46,
+          "mae": 1097.9,
+          "mape": 35.4,
+          "median_rent": 4050.0
+        },
+        {
+          "ptype": "Strata-Landed",
+          "n": 20,
+          "mae": 1747.5,
+          "mape": 19.5,
+          "median_rent": 8350.0
+        }
+      ],
+      "by_price_quintile": [
+        {
+          "y": "Q1",
+          "n": 1857,
+          "mape": 65.4,
+          "mae": 962.4
+        },
+        {
+          "y": "Q2",
+          "n": 1459,
+          "mape": 18.7,
+          "mae": 629.4
+        },
+        {
+          "y": "Q3",
+          "n": 1669,
+          "mape": 17.2,
+          "mae": 692.7
+        },
+        {
+          "y": "Q4",
+          "n": 1646,
+          "mape": 19.0,
+          "mae": 967.8
+        },
+        {
+          "y": "Q5",
+          "n": 1635,
+          "mape": 27.9,
+          "mae": 2802.1
+        }
+      ],
+      "district_best_worst": {
+        "best": "11",
+        "best_mape": 21.9,
+        "worst": "17",
+        "worst_mape": 43.2
+      }
+    }
+  }
+}

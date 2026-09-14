@@ -1,0 +1,53 @@
+{
+  "population": "LISTING_MATCHED",
+  "N": 41312,
+  "n_test": 8263,
+  "model": "Random Forest",
+  "buckets": [
+    {
+      "bucket": "n_cand == 1  (khong co gi de chon)",
+      "n": 288,
+      "r2_cea": 0.3385,
+      "r2_enr": 0.3357,
+      "delta_r2": -0.0028
+    },
+    {
+      "bucket": "n_cand 2-5",
+      "n": 599,
+      "r2_cea": 0.4548,
+      "r2_enr": 0.6288,
+      "delta_r2": 0.174
+    },
+    {
+      "bucket": "n_cand 6-20",
+      "n": 6960,
+      "r2_cea": 0.4924,
+      "r2_enr": 0.8793,
+      "delta_r2": 0.387
+    },
+    {
+      "bucket": "n_cand >= 21",
+      "n": 416,
+      "r2_cea": 0.5356,
+      "r2_enr": 0.9207,
+      "delta_r2": 0.3851
+    }
+  ],
+  "delta_r2_ncand_ge2": 0.3615,
+  "delta_r2_ncand_eq1": -0.0028,
+  "statistic_T": 0.3643,
+  "permutation": {
+    "level": "project (cluster)",
+    "B": 5000,
+    "p_two_sided": 0.0002,
+    "null_mean": -0.0043,
+    "null_sd": 0.0548
+  },
+  "negative_control": {
+    "cea_only_r2_ncand_eq1": 0.3385,
+    "cea_only_r2_ncand_ge2": 0.4949
+  },
+  "n_test_ncand_eq1": 288,
+  "n_test_ncand_ge2": 7975,
+  "caveat": "Du an chi co 1 listing la du an nho/hiem; nhom n_cand==1 lech co he thong. Doi chung am o tren do do lech nay."
+}

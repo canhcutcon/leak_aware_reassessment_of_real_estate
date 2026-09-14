@@ -10,3 +10,9 @@ logs/
 ._*
 .Spotlight-V100
 .Trashes
+
+# Virtualenv cua nhanh Python 3.10 (5,0 GB) — khong dua vao repo
+.venv310/
+# Ban sao tam truoc dot sua S11 (23/08); ban hien hanh da nam trong git
+*.bak_pre_S11_*
+*.bak

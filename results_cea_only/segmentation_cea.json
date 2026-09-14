@@ -1,0 +1,121 @@
+{
+  "population": "FULL_DATED",
+  "N": 52716,
+  "n_train": 42172,
+  "n_test": 10544,
+  "feature_set": "CEA-only",
+  "n_features": 12,
+  "cluster_covariates": [
+    "floor_num",
+    "Property Type_e",
+    "district"
+  ],
+  "capacity": "identical to global model",
+  "note": "Ban thao dung NONPRICE_CLUSTER gom floorArea/bedrooms/bathrooms/region \u2014 deu tu listing va deu duoc chon theo target. Bang nay thay the.",
+  "k3_by_estimator": [
+    {
+      "model": "Random Forest",
+      "per_segment": {
+        "0": 0.335,
+        "1": 0.441
+      },
+      "global_r2": 0.495,
+      "hybrid_r2": 0.491,
+      "delta": -0.004,
+      "ci_lo": -0.0065,
+      "ci_hi": -0.0016
+    },
+    {
+      "model": "XGBoost",
+      "per_segment": {
+        "0": 0.298,
+        "1": 0.419
+      },
+      "global_r2": 0.4678,
+      "hybrid_r2": 0.4663,
+      "delta": -0.0015,
+      "ci_lo": -0.009,
+      "ci_hi": 0.0056
+    },
+    {
+      "model": "LightGBM",
+      "per_segment": {
+        "0": 0.307,
+        "1": 0.436
+      },
+      "global_r2": 0.4951,
+      "hybrid_r2": 0.4772,
+      "delta": -0.0179,
+      "ci_lo": -0.023,
+      "ci_hi": -0.0123
+    },
+    {
+      "model": "CatBoost",
+      "per_segment": {
+        "0": 0.341,
+        "1": 0.458
+      },
+      "global_r2": 0.5028,
+      "hybrid_r2": 0.5002,
+      "delta": -0.0026,
+      "ci_lo": -0.0054,
+      "ci_hi": 0.0003
+    }
+  ],
+  "rf_by_k": [
+    {
+      "strategy": "No Clustering (Global)",
+      "r2": 0.495,
+      "delta": null,
+      "ci_lo": null,
+      "ci_hi": null
+    },
+    {
+      "strategy": "2 Clusters",
+      "r2": 0.4916,
+      "delta": -0.0034,
+      "ci_lo": -0.0058,
+      "ci_hi": -0.0011
+    },
+    {
+      "strategy": "3 Clusters",
+      "r2": 0.491,
+      "delta": -0.004,
+      "ci_lo": -0.0066,
+      "ci_hi": -0.0014
+    },
+    {
+      "strategy": "4 Clusters",
+      "r2": 0.49,
+      "delta": -0.005,
+      "ci_lo": -0.0078,
+      "ci_hi": -0.0018
+    },
+    {
+      "strategy": "5 Clusters",
+      "r2": 0.4868,
+      "delta": -0.0082,
+      "ci_lo": -0.0117,
+      "ci_hi": -0.0048
+    }
+  ],
+  "direct_partition": [
+    {
+      "partition": "Property Type",
+      "n_segments_fitted": 3,
+      "r2": 0.4907,
+      "delta": -0.0042,
+      "ci_lo": -0.0068,
+      "ci_hi": -0.0017
+    },
+    {
+      "partition": "District",
+      "n_segments_fitted": 27,
+      "r2": 0.4644,
+      "delta": -0.0306,
+      "ci_lo": -0.037,
+      "ci_hi": -0.0239
+    }
+  ],
+  "kmeans_caveat": "K-means tren CLUSTER_CEA sinh cum suy bien tu K=3 (mot cum 3 dong); khong gian covariate CEA qua mong va hai trong ba bien la categorical ma hoa so. Dung bang direct_partition lam ket qua chinh."
+}
