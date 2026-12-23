@@ -1,0 +1,686 @@
+{
+  "main_sample": {
+    "definition": "Transaction Price > 0, Transaction Date parse được, ngày >= 2018-01-01, Sale/Rental Type ∈ ['Whole Rental']",
+    "rental_types": [
+      "Whole Rental"
+    ],
+    "n": 50380,
+    "date_min": "2019-01-10",
+    "date_max": "2025-06-13",
+    "distinct_days": 1489,
+    "listing_matched": 40060,
+    "price_quantiles": {
+      "q0": 150.0,
+      "q0.005": 500.0,
+      "q0.01": 600.0,
+      "q0.05": 950.0,
+      "q0.25": 2900.0,
+      "q0.5": 3700.0,
+      "q0.75": 5000.0,
+      "q0.95": 9300.0,
+      "q0.99": 17000.0,
+      "q0.995": 21000.0,
+      "q1": 6800000.0
+    },
+    "by_rental_type": {
+      "Whole Rental": {
+        "n": 50380,
+        "median": 3700.0
+      }
+    },
+    "by_status": {
+      "Received": 49050,
+      "Outstanding": 839,
+      "Outstanding (P-PC Docs)": 441,
+      "Received Partial": 27,
+      "Pending Invoice": 17,
+      "Cancelled Partial": 6
+    },
+    "exact_duplicate_rows": 0,
+    "transaction_no_duplicated_rows": 0,
+    "note": "Bộ lọc quantile giá không thuộc định nghĩa mẫu; nếu dùng phải học từ train."
+  },
+  "transactions": {
+    "n_rows": 61984,
+    "n_cols": 15,
+    "schema": [
+      {
+        "column": "Transaction No",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 61244
+      },
+      {
+        "column": "Block",
+        "dtype": "object",
+        "n_nonnull": 61894,
+        "n_missing": 90,
+        "n_unique": 4046
+      },
+      {
+        "column": "Floor",
+        "dtype": "object",
+        "n_nonnull": 51147,
+        "n_missing": 10837,
+        "n_unique": 202
+      },
+      {
+        "column": "Unit Number",
+        "dtype": "object",
+        "n_nonnull": 58720,
+        "n_missing": 3264,
+        "n_unique": 4117
+      },
+      {
+        "column": "Postal Code",
+        "dtype": "object",
+        "n_nonnull": 61966,
+        "n_missing": 18,
+        "n_unique": 16670
+      },
+      {
+        "column": "Property Type",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 6
+      },
+      {
+        "column": "Transaction Date",
+        "dtype": "object",
+        "n_nonnull": 53241,
+        "n_missing": 8743,
+        "n_unique": 1503
+      },
+      {
+        "column": "Represented",
+        "dtype": "object",
+        "n_nonnull": 61888,
+        "n_missing": 96,
+        "n_unique": 8
+      },
+      {
+        "column": "Registration Number",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 3916
+      },
+      {
+        "column": "Sale/Rental Type",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 5
+      },
+      {
+        "column": "Submission Date",
+        "dtype": "object",
+        "n_nonnull": 53241,
+        "n_missing": 8743,
+        "n_unique": 1266
+      },
+      {
+        "column": "Resubmission Date",
+        "dtype": "object",
+        "n_nonnull": 9341,
+        "n_missing": 52643,
+        "n_unique": 465
+      },
+      {
+        "column": "Transaction Price",
+        "dtype": "float64",
+        "n_nonnull": 61949,
+        "n_missing": 35,
+        "n_unique": 1290
+      },
+      {
+        "column": "Status",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 9
+      },
+      {
+        "column": "Project Name",
+        "dtype": "object",
+        "n_nonnull": 61726,
+        "n_missing": 258,
+        "n_unique": 3395
+      }
+    ],
+    "ids": {
+      "transaction_no_missing": 0,
+      "transaction_no_duplicated_rows": 1480,
+      "transaction_no_duplicate_groups": 740,
+      "exact_duplicate_rows": 739
+    },
+    "price_sgd_month": {
+      "missing": 35,
+      "non_numeric": 0,
+      "le_zero": 3,
+      "quantiles_positive": {
+        "q0": 150.0,
+        "q0.005": 500.0,
+        "q0.01": 600.0,
+        "q0.05": 880.0,
+        "q0.25": 2800.0,
+        "q0.5": 3700.0,
+        "q0.75": 5200.0,
+        "q0.95": 10000.0,
+        "q0.99": 20000.0,
+        "q0.995": 36000.0,
+        "q1": 4076708985.0
+      },
+      "lt_100": 0,
+      "gt_50000": 271
+    },
+    "price_by_rental_type": {
+      "New Sale": {
+        "n": 220,
+        "median": 1891597.5
+      },
+      "Other": {
+        "n": 89,
+        "median": 5200.0
+      },
+      "Rental": {
+        "n": 8619,
+        "median": 4400.0
+      },
+      "Room Rental": {
+        "n": 2637,
+        "median": 1065.0
+      },
+      "Whole Rental": {
+        "n": 50384,
+        "median": 3700.0
+      }
+    },
+    "transaction_date": {
+      "missing": 8743,
+      "unparseable": 0,
+      "parsed": 53241,
+      "min_parsed": "1925-04-12",
+      "max_parsed": "2025-06-13",
+      "before_min_date": 2,
+      "after_audit_day": 0,
+      "years": {
+        "1925": 2,
+        "2019": 5,
+        "2020": 39,
+        "2021": 872,
+        "2022": 13448,
+        "2023": 15304,
+        "2024": 17154,
+        "2025": 6417
+      },
+      "distinct_days": 1503,
+      "has_time_of_day": false
+    },
+    "submission_vs_transaction": {
+      "both_parsed": 53241,
+      "submission_before_transaction": 317,
+      "lag_days_quantiles": {
+        "q0": -472.0,
+        "q0.005": -1.0,
+        "q0.01": 0.0,
+        "q0.05": 0.0,
+        "q0.25": 4.0,
+        "q0.5": 13.0,
+        "q0.75": 31.0,
+        "q0.95": 96.0,
+        "q0.99": 249.0,
+        "q0.995": 355.8,
+        "q1": 36563.0
+      }
+    },
+    "categorical_counts": {
+      "Property Type": {
+        "Condominium/Apartments": 41383,
+        "HDB": 17188,
+        "Landed": 2551,
+        "Other": 672,
+        "Executive Condominium": 130,
+        "Strata-Landed": 60
+      },
+      "Sale/Rental Type": {
+        "Whole Rental": 50384,
+        "Rental": 8633,
+        "Room Rental": 2637,
+        "New Sale": 220,
+        "Other": 110
+      },
+      "Status": {
+        "Received": 51790,
+        "Finalized": 8404,
+        "Outstanding": 928,
+        "Outstanding (P-PC Docs)": 467,
+        "Draft": 273,
+        "Aborted": 66,
+        "Received Partial": 31,
+        "Pending Invoice": 18,
+        "Cancelled Partial": 7
+      },
+      "Represented": {
+        "Landlord": 47747,
+        "Tenant": 12255,
+        "Cobroke": 1783,
+        "<NA>": 96,
+        "Buyer": 60,
+        "Seller": 35,
+        "Assignor": 5,
+        "Sub-tenant": 2,
+        "Assignee": 1
+      }
+    }
+  },
+  "enriched": {
+    "n_rows": 61984,
+    "n_cols": 23,
+    "schema": [
+      {
+        "column": "Transaction No",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 61244
+      },
+      {
+        "column": "Block",
+        "dtype": "object",
+        "n_nonnull": 61894,
+        "n_missing": 90,
+        "n_unique": 4046
+      },
+      {
+        "column": "Floor",
+        "dtype": "object",
+        "n_nonnull": 51147,
+        "n_missing": 10837,
+        "n_unique": 202
+      },
+      {
+        "column": "Unit Number",
+        "dtype": "object",
+        "n_nonnull": 58720,
+        "n_missing": 3264,
+        "n_unique": 4117
+      },
+      {
+        "column": "Postal Code",
+        "dtype": "object",
+        "n_nonnull": 61966,
+        "n_missing": 18,
+        "n_unique": 16670
+      },
+      {
+        "column": "Property Type",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 6
+      },
+      {
+        "column": "Transaction Date",
+        "dtype": "object",
+        "n_nonnull": 53241,
+        "n_missing": 8743,
+        "n_unique": 1503
+      },
+      {
+        "column": "Represented",
+        "dtype": "object",
+        "n_nonnull": 61888,
+        "n_missing": 96,
+        "n_unique": 8
+      },
+      {
+        "column": "Registration Number",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 3916
+      },
+      {
+        "column": "Sale/Rental Type",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 5
+      },
+      {
+        "column": "Submission Date",
+        "dtype": "object",
+        "n_nonnull": 53241,
+        "n_missing": 8743,
+        "n_unique": 1266
+      },
+      {
+        "column": "Resubmission Date",
+        "dtype": "object",
+        "n_nonnull": 9341,
+        "n_missing": 52643,
+        "n_unique": 465
+      },
+      {
+        "column": "Transaction Price",
+        "dtype": "float64",
+        "n_nonnull": 61949,
+        "n_missing": 35,
+        "n_unique": 1290
+      },
+      {
+        "column": "Status",
+        "dtype": "object",
+        "n_nonnull": 61984,
+        "n_missing": 0,
+        "n_unique": 9
+      },
+      {
+        "column": "Project Name",
+        "dtype": "object",
+        "n_nonnull": 61726,
+        "n_missing": 258,
+        "n_unique": 3395
+      },
+      {
+        "column": "bedrooms",
+        "dtype": "float64",
+        "n_nonnull": 45985,
+        "n_missing": 15999,
+        "n_unique": 12
+      },
+      {
+        "column": "bathrooms",
+        "dtype": "float64",
+        "n_nonnull": 45985,
+        "n_missing": 15999,
+        "n_unique": 11
+      },
+      {
+        "column": "floorArea",
+        "dtype": "float64",
+        "n_nonnull": 45985,
+        "n_missing": 15999,
+        "n_unique": 968
+      },
+      {
+        "column": "psf",
+        "dtype": "float64",
+        "n_nonnull": 45895,
+        "n_missing": 16089,
+        "n_unique": 1083
+      },
+      {
+        "column": "district",
+        "dtype": "object",
+        "n_nonnull": 45922,
+        "n_missing": 16062,
+        "n_unique": 29
+      },
+      {
+        "column": "region",
+        "dtype": "object",
+        "n_nonnull": 44724,
+        "n_missing": 17260,
+        "n_unique": 9
+      },
+      {
+        "column": "intentType",
+        "dtype": "object",
+        "n_nonnull": 45985,
+        "n_missing": 15999,
+        "n_unique": 1
+      },
+      {
+        "column": "tenure",
+        "dtype": "object",
+        "n_nonnull": 44992,
+        "n_missing": 16992,
+        "n_unique": 7
+      }
+    ],
+    "same_row_count": true,
+    "transaction_no_aligned": true,
+    "transaction_columns_mismatch": {},
+    "listing_matched": {
+      "n": 45985,
+      "share": 0.7419,
+      "all_fields_present": 44274
+    },
+    "listing_field_missing": {
+      "bedrooms": 15999,
+      "bathrooms": 15999,
+      "floorArea": 15999,
+      "psf": 16089,
+      "district": 16062,
+      "region": 17260,
+      "intentType": 15999,
+      "tenure": 16992
+    },
+    "sentinels": {
+      "bedrooms_eq_minus1": 5273,
+      "floorArea_le_0": 0
+    },
+    "floorArea_quantiles": {
+      "q0": 10.0,
+      "q0.005": 80.0,
+      "q0.01": 100.0,
+      "q0.05": 150.0,
+      "q0.25": 484.0,
+      "q0.5": 743.0,
+      "q0.75": 1087.0,
+      "q0.95": 2200.0,
+      "q0.99": 4100.0,
+      "q0.995": 5005.0,
+      "q1": 16000.0
+    }
+  },
+  "listings": {
+    "n_rows": 36027,
+    "n_cols": 18,
+    "schema": [
+      {
+        "column": "projectName",
+        "dtype": "object",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 2960
+      },
+      {
+        "column": "title",
+        "dtype": "object",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 4863
+      },
+      {
+        "column": "price",
+        "dtype": "int64",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 825
+      },
+      {
+        "column": "bedrooms",
+        "dtype": "int64",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 12
+      },
+      {
+        "column": "bathrooms",
+        "dtype": "int64",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 11
+      },
+      {
+        "column": "floorArea",
+        "dtype": "int64",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 1501
+      },
+      {
+        "column": "psf",
+        "dtype": "float64",
+        "n_nonnull": 34824,
+        "n_missing": 1203,
+        "n_unique": 1399
+      },
+      {
+        "column": "district",
+        "dtype": "object",
+        "n_nonnull": 35996,
+        "n_missing": 31,
+        "n_unique": 29
+      },
+      {
+        "column": "districtCode",
+        "dtype": "object",
+        "n_nonnull": 35996,
+        "n_missing": 31,
+        "n_unique": 29
+      },
+      {
+        "column": "districtName",
+        "dtype": "object",
+        "n_nonnull": 35996,
+        "n_missing": 31,
+        "n_unique": 29
+      },
+      {
+        "column": "region",
+        "dtype": "object",
+        "n_nonnull": 33480,
+        "n_missing": 2547,
+        "n_unique": 9
+      },
+      {
+        "column": "regionCode",
+        "dtype": "object",
+        "n_nonnull": 33480,
+        "n_missing": 2547,
+        "n_unique": 9
+      },
+      {
+        "column": "regionName",
+        "dtype": "object",
+        "n_nonnull": 33480,
+        "n_missing": 2547,
+        "n_unique": 9
+      },
+      {
+        "column": "intentType",
+        "dtype": "object",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 1
+      },
+      {
+        "column": "tenure",
+        "dtype": "object",
+        "n_nonnull": 34399,
+        "n_missing": 1628,
+        "n_unique": 7
+      },
+      {
+        "column": "propertyType",
+        "dtype": "float64",
+        "n_nonnull": 0,
+        "n_missing": 36027,
+        "n_unique": 0
+      },
+      {
+        "column": "projectId",
+        "dtype": "float64",
+        "n_nonnull": 0,
+        "n_missing": 36027,
+        "n_unique": 0
+      },
+      {
+        "column": "url",
+        "dtype": "object",
+        "n_nonnull": 36027,
+        "n_missing": 0,
+        "n_unique": 19799
+      }
+    ],
+    "has_listing_date_column": false,
+    "has_postalCode_column": false,
+    "has_floor_column": false,
+    "url_duplicated_rows": 23733,
+    "exact_duplicate_rows": 0,
+    "candidates_per_transaction": {
+      "zero": 15999,
+      "one": 1763,
+      "ge2": 44222,
+      "quantiles": {
+        "q0": 0.0,
+        "q0.005": 0.0,
+        "q0.01": 0.0,
+        "q0.05": 0.0,
+        "q0.25": 0.0,
+        "q0.5": 17.0,
+        "q0.75": 20.0,
+        "q0.95": 20.0,
+        "q0.99": 22.0,
+        "q0.995": 22.0,
+        "q1": 23.0
+      }
+    },
+    "listing_field_variation": {
+      "bedrooms": {
+        "projects_multi": 2664,
+        "projects_varying": 2530,
+        "share_projects_varying": 0.9497,
+        "transactions_in_varying_projects": 43294
+      },
+      "bathrooms": {
+        "projects_multi": 2664,
+        "projects_varying": 2499,
+        "share_projects_varying": 0.9381,
+        "transactions_in_varying_projects": 43081
+      },
+      "floorArea": {
+        "projects_multi": 2664,
+        "projects_varying": 2642,
+        "share_projects_varying": 0.9917,
+        "transactions_in_varying_projects": 44134
+      },
+      "psf": {
+        "projects_multi": 2664,
+        "projects_varying": 2644,
+        "share_projects_varying": 0.9925,
+        "transactions_in_varying_projects": 44160
+      },
+      "district": {
+        "projects_multi": 2664,
+        "projects_varying": 1626,
+        "share_projects_varying": 0.6104,
+        "transactions_in_varying_projects": 19556
+      },
+      "region": {
+        "projects_multi": 2664,
+        "projects_varying": 1669,
+        "share_projects_varying": 0.6265,
+        "transactions_in_varying_projects": 20332
+      },
+      "intentType": {
+        "projects_multi": 2664,
+        "projects_varying": 0,
+        "share_projects_varying": 0.0,
+        "transactions_in_varying_projects": 0
+      },
+      "tenure": {
+        "projects_multi": 2664,
+        "projects_varying": 1670,
+        "share_projects_varying": 0.6269,
+        "transactions_in_varying_projects": 20508
+      }
+    }
+  }
+}

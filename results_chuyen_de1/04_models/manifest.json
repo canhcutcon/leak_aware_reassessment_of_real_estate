@@ -1,0 +1,166 @@
+{
+  "created": "2026-10-27T21:24:00",
+  "command": "python chuyen_de1/run_models.py --transactions ../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv --enriched ../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv --audit-dir results_chuyen_de1/01_data_audit --title-dir results_chuyen_de1/02_title_enrichment --protocol-dir results_chuyen_de1/03_protocol --out results_chuyen_de1/04_models",
+  "python": "3.12.13",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "sklearn": "1.7.2",
+    "xgboost": "3.2.0",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10"
+  },
+  "script": "chuyen_de1/run_models.py",
+  "script_sha256": "df3e9216ce2356f71d93f3f96fbf85320a2237f8b248a3b09470064bd9542ec6",
+  "sncs_pipeline_sha256": "51e073710319cfeaecaef8caef0f8bc5c25fedbb09eba4dc8ed71896765d21ce",
+  "protocol_sha256": "306ca3f125f3e7fc9bac66efc2363e368408b89b7fa11edd9b8f43edf73c6fbf",
+  "git": {
+    "commit": "4cae4e468147f3f8e008f21419c03db001e30707",
+    "dirty": true
+  },
+  "seed": 42,
+  "protocol": {
+    "test_frac": 0.2,
+    "n_folds": 5,
+    "te_keys": [
+      [
+        "project",
+        5.0
+      ],
+      [
+        "postal",
+        5.0
+      ],
+      [
+        "sector",
+        10.0
+      ]
+    ],
+    "price_filter": "train_quantile",
+    "price_q": [
+      0.005,
+      0.995
+    ]
+  },
+  "model_configs": {
+    "Random Forest": "RandomForestRegressor(max_depth=20, max_features='sqrt', min_samples_split=5,\n                      n_estimators=200, n_jobs=-1, random_state=42)",
+    "XGBoost": "XGBRegressor(base_score=None, booster=None, callbacks=None,\n             colsample_bylevel=None, colsample_bynode=None,\n             colsample_bytree=0.8, device=None, early_stopping_rounds=None,\n             enable_categorical=False, eval_metric=None, feature_types=None,\n             feature_weights=None, gamma=None, grow_policy=None,\n             importance_type=None, interaction_constraints=None,\n             learning_rate=0.05, max_bin=None, max_cat_threshold=None,\n             max_cat_to_onehot=None, max_delta_step=None, max_depth=7,\n             max_leaves=None, min_child_weight=None, missing=nan,\n             monotone_constraints=None, multi_strategy=None, n_estimators=400,\n             n_jobs=-1, num_parallel_tree=None, ...)",
+    "LightGBM": "LGBMRegressor(colsample_bytree=0.8, learning_rate=0.04, min_child_samples=30,\n              n_estimators=500, n_jobs=-1, num_leaves=63, random_state=42,\n              subsample=0.8, verbose=-1)",
+    "CatBoost": "CatBoostRegressor(depth=7, iterations=300, learning_rate=0.05, loss_function='RMSE', random_seed=42, verbose=0)"
+  },
+  "feature_sets": {
+    "cea_only": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "ptype_e",
+      "pdistrict",
+      "project_missing",
+      "te_project",
+      "te_postal",
+      "te_sector",
+      "cnt_project",
+      "cnt_postal"
+    ],
+    "cea_struct": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "ptype_e",
+      "pdistrict",
+      "project_missing",
+      "te_project",
+      "te_postal",
+      "te_sector",
+      "cnt_project",
+      "cnt_postal",
+      "listing_matched",
+      "lst_n",
+      "lst_floorArea_med",
+      "lst_bedrooms_med",
+      "lst_bathrooms_med",
+      "lst_district_e",
+      "lst_region_e",
+      "lst_tenure_e"
+    ],
+    "cea_struct_price": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "ptype_e",
+      "pdistrict",
+      "project_missing",
+      "te_project",
+      "te_postal",
+      "te_sector",
+      "cnt_project",
+      "cnt_postal",
+      "listing_matched",
+      "lst_n",
+      "lst_floorArea_med",
+      "lst_bedrooms_med",
+      "lst_bathrooms_med",
+      "lst_district_e",
+      "lst_region_e",
+      "lst_tenure_e",
+      "lst_psf_med",
+      "lst_price_med"
+    ],
+    "leak_control_old_match": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "ptype_e",
+      "pdistrict",
+      "project_missing",
+      "te_project",
+      "te_postal",
+      "te_sector",
+      "cnt_project",
+      "cnt_postal",
+      "old_matched",
+      "old_floorArea",
+      "old_bedrooms",
+      "old_bathrooms",
+      "old_region_e",
+      "old_tenure_e"
+    ],
+    "control_random_pick": [
+      "floor_num",
+      "year",
+      "msin",
+      "mcos",
+      "days",
+      "ptype_e",
+      "pdistrict",
+      "project_missing",
+      "te_project",
+      "te_postal",
+      "te_sector",
+      "cnt_project",
+      "cnt_postal",
+      "rnd_matched",
+      "rnd_floorArea",
+      "rnd_bedrooms",
+      "rnd_bathrooms",
+      "rnd_region_e",
+      "rnd_tenure_e"
+    ]
+  },
+  "smearing": "Duan (1983), hệ số từ phần dư ngoài mẫu trong train (80/20 theo thời gian); chỉ hold-out",
+  "outputs": [
+    "holdout_metrics.csv",
+    "holdout_by_ptype.csv",
+    "cv_folds.csv",
+    "cv_summary.csv",
+    "predictions_holdout.csv"
+  ]
+}

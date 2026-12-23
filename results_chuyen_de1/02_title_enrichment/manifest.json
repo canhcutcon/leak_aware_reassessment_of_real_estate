@@ -1,0 +1,36 @@
+{
+  "created": "2026-10-27T19:55:06",
+  "command": "python chuyen_de1/title_enrichment.py --transactions ../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv --listings ../random-forest.OLD_BACKUP_20260709/src/storage/data/rent_df.csv --audit-dir results_chuyen_de1/01_data_audit --out results_chuyen_de1/02_title_enrichment",
+  "python": "3.10.21",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "script": "chuyen_de1/title_enrichment.py",
+  "script_sha256": "fdfbe0995fc1f9bad12d4e82a8bac6cb79a8209bd9b240e5a9279b8f610d5173",
+  "git": {
+    "commit": "4cae4e468147f3f8e008f21419c03db001e30707",
+    "dirty": true
+  },
+  "seed": 42,
+  "inputs": {
+    "transactions": {
+      "path": "../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv",
+      "sha256": "b87b7bfdd9be6df941416f3d50f52afa241ba6d2da5685a3d7c52f14beca5add"
+    },
+    "listings": {
+      "path": "../random-forest.OLD_BACKUP_20260709/src/storage/data/rent_df.csv",
+      "sha256": "3a1b93e23af6c9558cac67946797daca8bbc310d6de39d8b6f3aafee4541086d"
+    }
+  },
+  "main_sample": {
+    "from_audit": "results_chuyen_de1/01_data_audit",
+    "min_date": "2018-01-01",
+    "rental_types": [
+      "Whole Rental"
+    ]
+  },
+  "outputs": [
+    "title_enrichment_report.json",
+    "title_features_by_row.csv",
+    "building_features.csv"
+  ]
+}

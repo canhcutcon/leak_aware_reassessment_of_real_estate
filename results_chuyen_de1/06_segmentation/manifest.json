@@ -1,0 +1,78 @@
+{
+  "created": "2026-10-27T21:41:20",
+  "command": "python chuyen_de1/segmentation.py --transactions ../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv --enriched ../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv --audit-dir results_chuyen_de1/01_data_audit --title-dir results_chuyen_de1/02_title_enrichment --out results_chuyen_de1/06_segmentation",
+  "python": "3.12.13",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "script": "chuyen_de1/segmentation.py",
+  "script_sha256": "a35e6571dbd65ee563272bd20f054447a82742248e41db0f9e3381a17afe87d5",
+  "protocol_sha256": "306ca3f125f3e7fc9bac66efc2363e368408b89b7fa11edd9b8f43edf73c6fbf",
+  "git": {
+    "commit": "4cae4e468147f3f8e008f21419c03db001e30707",
+    "dirty": true
+  },
+  "seed": 42,
+  "protocol": {
+    "test_frac": 0.2,
+    "n_folds": 5,
+    "te_keys": [
+      [
+        "project",
+        5.0
+      ],
+      [
+        "postal",
+        5.0
+      ],
+      [
+        "sector",
+        10.0
+      ]
+    ],
+    "price_filter": "train_quantile",
+    "price_q": [
+      0.005,
+      0.995
+    ]
+  },
+  "feature_set": "cea_only",
+  "models": [
+    "Random Forest",
+    "LightGBM"
+  ],
+  "Ks": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "min_segment_train_rows": 500,
+  "covariate_cluster_cols": [
+    "floor_num",
+    "project_missing",
+    "te_project",
+    "te_postal",
+    "te_sector",
+    "one-hot ptype"
+  ],
+  "chosen_K": {
+    "LightGBM|bands_predicted": 2,
+    "LightGBM|kmeans_covariates": 2,
+    "LightGBM|kmeans_predicted": 2,
+    "Random Forest|bands_predicted": 2,
+    "Random Forest|kmeans_covariates": 4,
+    "Random Forest|kmeans_predicted": 3
+  },
+  "selection_rule": "max mean R² log (segmented) over 5 CV folds; tie → smaller K",
+  "bootstrap": {
+    "reps": 2000,
+    "unit": "project, fallback postal"
+  },
+  "oof_scheme": "rolling-origin bên trong train, 6 khối ngày; khối b dự đoán bởi mô hình học trên khối < b, đặc trưng dựng lại bằng protocol.design(); khối đầu không gán cụm (sửa review R03; bản trước dùng KFold xáo trộn trên ma trận đã mã hóa)",
+  "outputs": [
+    "cv_by_fold.csv",
+    "cv_selection.csv",
+    "holdout_segmented_vs_global.csv",
+    "predictions_holdout_segmentation.csv"
+  ]
+}

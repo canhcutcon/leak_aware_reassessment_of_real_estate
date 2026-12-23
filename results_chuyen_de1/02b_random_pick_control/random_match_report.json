@@ -1,0 +1,49 @@
+{
+  "candidate_pool": "mọi tin có projectName == Project Name (strip, upper), KHÔNG khử trùng — giống match_data.py",
+  "fields": [
+    "floorArea",
+    "bedrooms",
+    "bathrooms",
+    "region",
+    "tenure"
+  ],
+  "candidates_per_transaction": {
+    "zero": 15999,
+    "one": 1763,
+    "ge2": 44222
+  },
+  "replication_of_match_data": {
+    "matched_flag_agreement": 0.9997,
+    "field_agreement": {
+      "floorArea": 0.9984,
+      "bedrooms": 0.9981,
+      "bathrooms": 0.9973,
+      "region": 0.9995,
+      "tenure": 0.9995
+    },
+    "note": "Khác biệt còn lại do thứ tự hòa: match_data.py dùng sort_values (không ổn định)."
+  },
+  "random_pick": {
+    "seed": 42,
+    "matched_rows": 45985,
+    "same_listing_as_price_rule_among_ge2": 0.0819
+  },
+  "end_to_end_checks": {
+    "price_rule": {
+      "rows_with_ge2_candidates": 44222,
+      "pick_changed_when_price_permuted": 36951,
+      "share_pick_changed_permuted": 0.8356,
+      "share_pick_changed_constant": 0.8064,
+      "share_rows_features_changed_permuted": 0.8108,
+      "verdict": "PHÁT HIỆN RÒ RỈ (đúng như kỳ vọng với đối chứng dương)"
+    },
+    "random_pick": {
+      "identical_when_price_permuted": true
+    },
+    "title_rule": {
+      "identical_when_price_permuted": true,
+      "identical_when_price_constant": true
+    },
+    "PASS": true
+  }
+}

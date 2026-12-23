@@ -1,0 +1,185 @@
+{
+  "holdout": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "cv1": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "cv2": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "cv3": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "cv4": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "cv5": {
+    "train_before_test": true,
+    "no_shared_day": true,
+    "cea_only": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "cea_struct_price": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "leak_control_old_match": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    },
+    "control_random_pick": {
+      "test_price_invariant": true,
+      "train_independent_of_test_features": true
+    }
+  },
+  "train_te_uses_strictly_earlier_days": {
+    "holdout": {
+      "2022-03-14": true,
+      "2023-01-10": true,
+      "2023-11-08": true
+    },
+    "cv1": {
+      "2021-07-23": true,
+      "2021-11-30": true,
+      "2022-03-09": true
+    },
+    "cv2": {
+      "2021-09-28": true,
+      "2022-02-25": true,
+      "2022-07-18": true
+    },
+    "cv3": {
+      "2021-11-18": true,
+      "2022-05-24": true,
+      "2022-11-27": true
+    },
+    "cv4": {
+      "2021-12-25": true,
+      "2022-08-06": true,
+      "2023-03-18": true
+    },
+    "cv5": {
+      "2022-02-04": true,
+      "2022-10-27": true,
+      "2023-07-19": true
+    }
+  },
+  "end_to_end_matching": {
+    "price_rule_detected_as_leaky": true,
+    "random_pick_invariant_to_price": true,
+    "title_rule_invariant_to_price": true
+  },
+  "scope": "(a)(b) chạy ở bước dựng ma trận cho mọi split và tập đặc trưng, trên bảng đặc trưng đã ghép sẵn; (c) chạy trên train của mọi split, ba mốc ngày mỗi split; (d) dựng lại bước ghép từ dữ liệu thô. Không kiểm tra độ trễ công bố dữ liệu CEA, không kiểm tra thời điểm có sẵn của bảng tin đăng (không có ngày).",
+  "ALL_PASS": true
+}

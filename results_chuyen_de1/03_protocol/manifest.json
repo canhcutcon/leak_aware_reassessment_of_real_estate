@@ -1,0 +1,34 @@
+{
+  "created": "2026-10-27T21:18:34",
+  "command": "python chuyen_de1/protocol.py --transactions ../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv --enriched ../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv --audit-dir results_chuyen_de1/01_data_audit --title-dir results_chuyen_de1/02_title_enrichment --out results_chuyen_de1/03_protocol",
+  "python": "3.12.13",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "script": "chuyen_de1/protocol.py",
+  "script_sha256": "306ca3f125f3e7fc9bac66efc2363e368408b89b7fa11edd9b8f43edf73c6fbf",
+  "git": {
+    "commit": "4cae4e468147f3f8e008f21419c03db001e30707",
+    "dirty": true
+  },
+  "seed": 42,
+  "inputs": {
+    "transactions": {
+      "path": "../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv",
+      "sha256": "b87b7bfdd9be6df941416f3d50f52afa241ba6d2da5685a3d7c52f14beca5add"
+    },
+    "enriched": {
+      "path": "../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv",
+      "sha256": "76fdc0fbd766c94e934aa67dccec43a78ce48ba5f19b074b6d33e5313fe701a4"
+    },
+    "title_features": {
+      "path": "results_chuyen_de1/02_title_enrichment/title_features_by_row.csv",
+      "sha256": "016313a7148005f882ab5fb943b16859be9f7bff3f296842828663256ede12ad"
+    },
+    "audit_manifest": "results_chuyen_de1/01_data_audit/manifest.json"
+  },
+  "outputs": [
+    "split_manifest.csv",
+    "protocol_config.json",
+    "checks.json"
+  ]
+}

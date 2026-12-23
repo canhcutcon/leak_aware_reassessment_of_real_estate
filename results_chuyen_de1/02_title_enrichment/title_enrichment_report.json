@@ -1,0 +1,79 @@
+{
+  "key_rule": "norm(Project Name) == norm(title), tin đăng khử trùng theo url",
+  "listings_raw": 36027,
+  "listings_dedup_valid_key": 19799,
+  "buildings": 4778,
+  "ambiguous_keys_dropped": 29,
+  "invariance": {
+    "permuted_price_identical": true,
+    "constant_price_identical": true
+  },
+  "coverage_main_sample": {
+    "main_n": 50380,
+    "matched": 31034,
+    "share": 0.616,
+    "by_property_type": {
+      "Condominium/Apartments": {
+        "n": 34843,
+        "matched": 29921,
+        "share": 0.8587
+      },
+      "Executive Condominium": {
+        "n": 84,
+        "matched": 70,
+        "share": 0.8333
+      },
+      "HDB": {
+        "n": 13801,
+        "matched": 392,
+        "share": 0.0284
+      },
+      "Landed": {
+        "n": 1594,
+        "matched": 619,
+        "share": 0.3883
+      },
+      "Strata-Landed": {
+        "n": 58,
+        "matched": 32,
+        "share": 0.5517
+      }
+    },
+    "nil_or_bad_key_rows": 7888,
+    "ambiguous_key_rows": 268,
+    "field_nonnull_among_matched": {
+      "lst_n": 31034,
+      "lst_floorArea_med": 31034,
+      "lst_bedrooms_med": 30556,
+      "lst_bathrooms_med": 31034,
+      "lst_district": 30987,
+      "lst_region": 30832,
+      "lst_tenure": 30747,
+      "lst_psf_med": 30914,
+      "lst_price_med": 31034
+    },
+    "listings_per_matched_building": {
+      "0.1": 3.0,
+      "0.25": 8.0,
+      "0.5": 18.0,
+      "0.75": 24.0,
+      "0.9": 32.0
+    }
+  },
+  "feature_groups": {
+    "structural": [
+      "lst_n",
+      "lst_floorArea_med",
+      "lst_bedrooms_med",
+      "lst_bathrooms_med",
+      "lst_district",
+      "lst_region",
+      "lst_tenure"
+    ],
+    "price_level": [
+      "lst_psf_med",
+      "lst_price_med"
+    ]
+  },
+  "limitation": "Bảng tin đăng không có ngày đăng/thu thập: không chứng minh được tin có trước giao dịch; đặc trưng nhóm price_level phải ghi là hồi cứu và có ablation."
+}

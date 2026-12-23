@@ -1,0 +1,23 @@
+{
+  "created": "2026-10-27T21:24:36",
+  "command": "python chuyen_de1/paired_compare.py --transactions ../random-forest.OLD_BACKUP_20260709/src/storage/predict/transactions_rent_df.csv --enriched ../random-forest.OLD_BACKUP_20260709/rent_transactions_enriched.csv --audit-dir results_chuyen_de1/01_data_audit --title-dir results_chuyen_de1/02_title_enrichment --models-dir results_chuyen_de1/04_models --out results_chuyen_de1/05_paired",
+  "python": "3.12.13",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "script": "chuyen_de1/paired_compare.py",
+  "script_sha256": "ce4efbb83d810b9af947863c8938f1525bf7dfdfbe6115b0639ae56a5247517f",
+  "git": {
+    "commit": "4cae4e468147f3f8e008f21419c03db001e30707",
+    "dirty": true
+  },
+  "seed": 42,
+  "bootstrap_reps": 2000,
+  "predictions": {
+    "path": "results_chuyen_de1/04_models/predictions_holdout.csv",
+    "sha256": "0c788533100b55bf26df97fd7bccdaed546e3920963f03ec5d8334bed6d7dc58"
+  },
+  "cluster_key": "project; nếu thiếu thì postal",
+  "outputs": [
+    "paired_comparisons.csv"
+  ]
+}
